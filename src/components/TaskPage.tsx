@@ -71,19 +71,6 @@ export const TaskPage = () => {
     return <WError error={error} />;
   }
 
-  const form = (
-    <TaskForm
-      task={task ?? undefined}
-      fields={fields}
-      onFieldsChange={setFields}
-      onSubmit={handleSubmit}
-      submitting={saving}
-      error={saveError ?? removeError}
-      onDelete={task ? handleDelete : undefined}
-      deleting={removing}
-    />
-  );
-
   return (
     <>
       <WTabList
@@ -106,7 +93,16 @@ export const TaskPage = () => {
             />
           </>
         ) : (
-          form
+          <TaskForm
+            task={task ?? undefined}
+            fields={fields}
+            onFieldsChange={setFields}
+            onSubmit={handleSubmit}
+            submitting={saving}
+            error={saveError ?? removeError}
+            onDelete={task ? handleDelete : undefined}
+            deleting={removing}
+          />
         )}
       </WTabPanel>
     </>
