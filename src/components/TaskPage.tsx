@@ -20,7 +20,9 @@ export const TaskPage = () => {
   const defaultTab: Tab = isNew ? "definition" : "snapshots";
   const tabParam = searchParams.get("tab");
   const tab: Tab =
-    tabParam === "definition" || tabParam === "snapshots" ? tabParam : defaultTab;
+    tabParam === "definition" || tabParam === "snapshots"
+      ? tabParam
+      : defaultTab;
   const tabs: { value: Tab; label: string }[] = [
     { value: "snapshots", label: "Snapshots" },
     { value: "definition", label: "Definition" },
@@ -93,16 +95,26 @@ export const TaskPage = () => {
             />
           </>
         ) : (
-          <TaskForm
-            task={task ?? undefined}
-            fields={fields}
-            onFieldsChange={setFields}
-            onSubmit={handleSubmit}
-            submitting={saving}
-            error={saveError ?? removeError}
-            onDelete={task ? handleDelete : undefined}
-            deleting={removing}
-          />
+          <div
+            style={{
+              display: "flex",
+              paddingLeft: 16,
+              paddingRight: 16,
+              gap: 16,
+            }}
+          >
+            <TaskForm
+              task={task ?? undefined}
+              fields={fields}
+              onFieldsChange={setFields}
+              onSubmit={handleSubmit}
+              submitting={saving}
+              error={saveError ?? removeError}
+              onDelete={task ? handleDelete : undefined}
+              deleting={removing}
+            />
+            <div>Hello World</div>
+          </div>
         )}
       </WTabPanel>
     </>

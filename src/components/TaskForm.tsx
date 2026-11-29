@@ -92,79 +92,79 @@ export const TaskForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div style={{ paddingLeft: 16, paddingRight: 16 }}>
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <WField label="Name" htmlFor="task-name">
-            <WInput
-              id="task-name"
-              rows={1}
-              cols={60}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-          </WField>
+    <form onSubmit={handleSubmit} style={{ flex: 1 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <WField label="Name" htmlFor="task-name">
+          <WInput
+            id="task-name"
+            rows={1}
+            cols={60}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </WField>
 
-          <WField label="URL" htmlFor="task-url">
-            <WInput
-              id="task-url"
-              rows={1}
-              cols={60}
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              placeholder="https://"
-              spellCheck={false}
-              required
-            />
-          </WField>
+        <WField label="URL" htmlFor="task-url">
+          <WInput
+            id="task-url"
+            rows={1}
+            cols={60}
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://"
+            spellCheck={false}
+            required
+          />
+        </WField>
 
-          <WField
-            label="Page selector (optional, JSON)"
-            htmlFor="task-page-selector"
-          >
-            <WInput
-              id="task-page-selector"
-              rows={4}
-              cols={60}
-              value={pageSelector}
-              onChange={(e) => setPageSelector(e.target.value)}
-              placeholder={'{ ".pagination a": "page" }'}
-              spellCheck={false}
-            />
-          </WField>
+        <WField
+          label="Page selector (optional, JSON)"
+          htmlFor="task-page-selector"
+        >
+          <WInput
+            id="task-page-selector"
+            rows={4}
+            cols={60}
+            value={pageSelector}
+            onChange={(e) => setPageSelector(e.target.value)}
+            placeholder={'{ ".pagination a": "page" }'}
+            spellCheck={false}
+          />
+        </WField>
 
-          <WField
-            label="Data selector (a CSS selector, or JSON)"
-            htmlFor="task-data-selector"
-          >
-            <WInput
-              id="task-data-selector"
-              rows={8}
-              cols={60}
-              value={dataSelector}
-              onChange={(e) => setDataSelector(e.target.value)}
-              placeholder={
-                'p.name\n\nor\n\n{ "div.card": { "name": "h6.card-title", "price": ".price" } }'
-              }
-              spellCheck={false}
-              required
-            />
-          </WField>
+        <WField
+          label="Data selector (a CSS selector, or JSON)"
+          htmlFor="task-data-selector"
+        >
+          <WInput
+            id="task-data-selector"
+            rows={8}
+            cols={60}
+            value={dataSelector}
+            onChange={(e) => setDataSelector(e.target.value)}
+            placeholder={
+              'p.name\n\nor\n\n{ "div.card": { "name": "h6.card-title", "price": ".price" } }'
+            }
+            spellCheck={false}
+            required
+          />
+        </WField>
 
-          <WField label="Scheduled" htmlFor="scheduled-yes">
-            <WRadioGroup
-              name="scheduled"
-              options={scheduledOptions}
-              value={scheduled}
-              onChange={setScheduled}
-            />
-          </WField>
+        <WField label="Scheduled" htmlFor="scheduled-yes">
+          <WRadioGroup
+            name="scheduled"
+            options={scheduledOptions}
+            value={scheduled}
+            onChange={setScheduled}
+          />
+        </WField>
 
-          {(inputError ?? error) && (
-            <p role="alert">Error: {inputError ?? error}</p>
-          )}
+        {(inputError ?? error) && (
+          <p role="alert">Error: {inputError ?? error}</p>
+        )}
 
+        <div style={{ display: "flex", justifyContent: "space-between" }}>
           <div>
             {!task && (
               <>
@@ -214,6 +214,7 @@ export const TaskForm = ({
               </WButton>
             )}
           </div>
+          <WButton disabled={submitting || deleting}>Save as Template</WButton>
         </div>
       </div>
     </form>
