@@ -1,16 +1,4 @@
-import type { DataSelector, Task, TaskInput } from "./types";
-
-export type YesNo = "yes" | "no";
-
-// What the task form holds. The selectors are text: a page selector is a JSON object, or empty for
-// none. A data selector is a plain CSS selector, or a JSON object when it starts with "{".
-export interface TaskFields {
-  name: string;
-  url: string;
-  pageSelector: string;
-  dataSelector: string;
-  scheduled: YesNo;
-}
+import type { DataSelector, Task, TaskFields, TaskInput } from "./types";
 
 export const stringifySelector = (
   selector?: DataSelector | Record<string, string>,

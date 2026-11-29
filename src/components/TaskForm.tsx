@@ -1,12 +1,12 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import {
-  parseObject,
-  stringifySelector,
-  toTaskInput,
-  type TaskFields,
-  type YesNo,
-} from "../taskFields";
-import type { DataSelector, Task, TaskInput } from "../types";
+import { parseObject, stringifySelector, toTaskInput } from "../taskFields";
+import type {
+  DataSelector,
+  Task,
+  TaskFields,
+  TaskInput,
+  YesNo,
+} from "../types";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
 import { WInput } from "./WInput";
@@ -29,6 +29,7 @@ interface TaskFormProps {
   // Shows a Delete button (after a confirmation). Only makes sense when editing.
   onDelete?: () => void | Promise<void>;
   deleting?: boolean;
+  onSaveTemplate: () => void;
 }
 
 export const TaskForm = ({
@@ -40,6 +41,7 @@ export const TaskForm = ({
   error,
   onDelete,
   deleting = false,
+  onSaveTemplate,
 }: TaskFormProps) => {
   const { name, url, pageSelector, dataSelector, scheduled } = fields;
   const setName = (value: string) => onFieldsChange({ ...fields, name: value });
@@ -214,7 +216,12 @@ export const TaskForm = ({
               </WButton>
             )}
           </div>
-          <WButton disabled={submitting || deleting}>Save as Template</WButton>
+          <WButton
+            disabled={submitting || deleting || !name.trim()}
+            onClick={onSaveTemplate}
+          >
+            Save as Template
+          </WButton>
         </div>
       </div>
     </form>

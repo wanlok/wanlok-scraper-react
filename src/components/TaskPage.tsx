@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTask } from "../hooks/useTask";
+import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
+import { TemplateList } from "./TemplateList";
 import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
@@ -45,6 +47,8 @@ export const TaskPage = () => {
   } = useTask(id);
 
   const [draftSnapshots, setDraftSnapshots] = useState<Snapshot[]>([]);
+  const { templates, add: addTemplate, remove: removeTemplate } = useTemplates();
+
 
   const handleRun = async () => {
     const snapshot = await run();
@@ -112,8 +116,15 @@ export const TaskPage = () => {
               error={saveError ?? removeError}
               onDelete={task ? handleDelete : undefined}
               deleting={removing}
+              onSaveTemplate={() => addTemplate(fields)}
             />
-            <div>Hello World</div>
+            <div>
+              <TemplateList
+                templates={templates}
+                onApply={setFields}
+                onDelete={removeTemplate}
+              />
+            </div>
           </div>
         )}
       </WTabPanel>

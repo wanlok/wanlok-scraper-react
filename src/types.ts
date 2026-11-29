@@ -26,6 +26,18 @@ export interface Task extends TaskInput {
   id: string;
 }
 
+export type YesNo = "yes" | "no";
+
+// What the task form holds. The selectors are text: a page selector is a JSON object, or empty for
+// none. A data selector is a plain CSS selector, or a JSON object when it starts with "{".
+export interface TaskFields {
+  name: string;
+  url: string;
+  pageSelector: string;
+  dataSelector: string;
+  scheduled: YesNo;
+}
+
 // An item is the text of a match, or an object of named fields (null for a missing field).
 export type ScrapedItem = string | Record<string, string | null>;
 

@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  fieldsFromTask,
-  toTaskInput,
-  type TaskFields,
-} from "../taskFields";
-import type { Snapshot, Task, TaskInput } from "../types";
+import { fieldsFromTask, toTaskInput } from "../taskFields";
+import type { Snapshot, Task, TaskFields, TaskInput } from "../types";
 
 interface UseTask {
   task: Task | null;
