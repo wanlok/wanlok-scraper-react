@@ -5,7 +5,6 @@ import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
-import { TemplateList } from "./TemplateList";
 import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
@@ -47,8 +46,11 @@ export const TaskPage = () => {
   } = useTask(id);
 
   const [draftSnapshots, setDraftSnapshots] = useState<Snapshot[]>([]);
-  const { templates, add: addTemplate, remove: removeTemplate } = useTemplates();
-
+  const {
+    templates,
+    add: addTemplate,
+    remove: removeTemplate,
+  } = useTemplates();
 
   const handleRun = async () => {
     const snapshot = await run();
@@ -101,10 +103,8 @@ export const TaskPage = () => {
         ) : (
           <div
             style={{
-              display: "flex",
               paddingLeft: 16,
               paddingRight: 16,
-              gap: 16,
             }}
           >
             <TaskForm
@@ -116,15 +116,10 @@ export const TaskPage = () => {
               error={saveError ?? removeError}
               onDelete={task ? handleDelete : undefined}
               deleting={removing}
+              templates={templates}
               onSaveTemplate={() => addTemplate(fields)}
+              onDeleteTemplate={removeTemplate}
             />
-            <div>
-              <TemplateList
-                templates={templates}
-                onApply={setFields}
-                onDelete={removeTemplate}
-              />
-            </div>
           </div>
         )}
       </WTabPanel>

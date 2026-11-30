@@ -7,6 +7,7 @@ import type {
   TaskInput,
   YesNo,
 } from "../types";
+import { SelectInput } from "./SelectInput";
 import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
@@ -29,7 +30,10 @@ interface TaskFormProps {
   // Shows a Delete button (after a confirmation). Only makes sense when editing.
   onDelete?: () => void | Promise<void>;
   deleting?: boolean;
+  // Saved forms to start from. Choosing one fills the fields.
+  templates: TaskFields[];
   onSaveTemplate: () => void;
+  onDeleteTemplate: (index: number) => void;
 }
 
 export const TaskForm = ({
@@ -41,7 +45,9 @@ export const TaskForm = ({
   error,
   onDelete,
   deleting = false,
+  templates,
   onSaveTemplate,
+  onDeleteTemplate,
 }: TaskFormProps) => {
   const { name, url, pageSelector, dataSelector, scheduled } = fields;
   const setName = (value: string) => onFieldsChange({ ...fields, name: value });
@@ -53,6 +59,8 @@ export const TaskForm = ({
   const setScheduled = (value: YesNo) =>
     onFieldsChange({ ...fields, scheduled: value });
   const [inputError, setInputError] = useState<string | null>(null);
+  // The index of the chosen template in `templates`, or "" for none.
+  const [selectedTemplate, setSelectedTemplate] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
 
   const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -96,6 +104,26 @@ export const TaskForm = ({
   return (
     <form onSubmit={handleSubmit} style={{ flex: 1 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <WField label="Template" htmlFor="task-template">
+          <SelectInput
+            id="task-template"
+            options={[
+              { value: "", label: "Select a template" },
+              ...templates.map((template, index) => ({
+                value: String(index),
+                label: template.name,
+              })),
+            ]}
+            value={selectedTemplate}
+            onChange={(value) => {
+              setSelectedTemplate(value);
+              if (value !== "") {
+                onFieldsChange(templates[Number(value)]);
+              }
+            }}
+          />
+        </WField>
+
         <WField label="Name" htmlFor="task-name">
           <TextInput
             id="task-name"
@@ -216,12 +244,26 @@ export const TaskForm = ({
               </WButton>
             )}
           </div>
-          <WButton
-            disabled={submitting || deleting || !name.trim()}
-            onClick={onSaveTemplate}
-          >
-            Save as Template
-          </WButton>
+          <div>
+            <WButton
+              disabled={submitting || deleting || selectedTemplate === ""}
+              onClick={() => {
+                onDeleteTemplate(Number(selectedTemplate));
+                setSelectedTemplate("");
+              }}
+            >
+              Delete Selected Template
+            </WButton>
+            <WButton
+              disabled={submitting || deleting || !name.trim()}
+              onClick={() => {
+                onSaveTemplate();
+                setSelectedTemplate(String(templates.length));
+              }}
+            >
+              Save as Template
+            </WButton>
+          </div>
         </div>
       </div>
     </form>
