@@ -4,7 +4,7 @@ import {
   type TextareaHTMLAttributes,
 } from "react";
 
-export const WInput = ({
+export const TextInput = ({
   style,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) => {

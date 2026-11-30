@@ -7,9 +7,9 @@ import type {
   TaskInput,
   YesNo,
 } from "../types";
+import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
-import { WInput } from "./WInput";
 import { WRadioGroup } from "./WRadioGroup";
 
 const scheduledOptions: { value: YesNo; label: string }[] = [
@@ -97,7 +97,7 @@ export const TaskForm = ({
     <form onSubmit={handleSubmit} style={{ flex: 1 }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <WField label="Name" htmlFor="task-name">
-          <WInput
+          <TextInput
             id="task-name"
             rows={1}
             cols={60}
@@ -108,7 +108,7 @@ export const TaskForm = ({
         </WField>
 
         <WField label="URL" htmlFor="task-url">
-          <WInput
+          <TextInput
             id="task-url"
             rows={1}
             cols={60}
@@ -124,7 +124,7 @@ export const TaskForm = ({
           label="Page selector (optional, JSON)"
           htmlFor="task-page-selector"
         >
-          <WInput
+          <TextInput
             id="task-page-selector"
             rows={4}
             cols={60}
@@ -139,7 +139,7 @@ export const TaskForm = ({
           label="Data selector (a CSS selector, or JSON)"
           htmlFor="task-data-selector"
         >
-          <WInput
+          <TextInput
             id="task-data-selector"
             rows={8}
             cols={60}
