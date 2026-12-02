@@ -12,6 +12,7 @@ import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
 import { WRadioGroup } from "./WRadioGroup";
+import { WRow } from "./WRow";
 
 const scheduledOptions: { value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
@@ -194,77 +195,83 @@ export const TaskForm = ({
           <p role="alert">Error: {inputError ?? error}</p>
         )}
 
-        <div style={{ display: "flex", justifyContent: "space-between" }}>
-          <div>
-            {!task && (
-              <>
+        <WRow
+          left={
+            <>
+              {!task && (
+                <>
+                  <WButton
+                    disabled={submitting}
+                    onClick={() => fileInput.current?.click()}
+                  >
+                    Import
+                  </WButton>
+                  <input
+                    ref={fileInput}
+                    type="file"
+                    accept="application/json,.json"
+                    onChange={handleImport}
+                    hidden
+                  />
+                </>
+              )}
+
+              <WButton type="submit" disabled={submitting || deleting}>
+                {submitting ? "Saving..." : "Save"}
+              </WButton>
+
+              {onDelete && (
                 <WButton
-                  disabled={submitting}
-                  onClick={() => fileInput.current?.click()}
+                  disabled={submitting || deleting}
+                  onClick={() => {
+                    if (
+                      window.confirm(
+                        `Delete "${task?.name}" and its snapshots?`,
+                      )
+                    ) {
+                      onDelete();
+                    }
+                  }}
                 >
-                  Import
+                  {deleting ? "Deleting..." : "Delete"}
                 </WButton>
-                <input
-                  ref={fileInput}
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={handleImport}
-                  hidden
-                />
-              </>
-            )}
+              )}
 
-            <WButton type="submit" disabled={submitting || deleting}>
-              {submitting ? "Saving..." : "Save"}
-            </WButton>
-
-            {onDelete && (
+              {task && (
+                <WButton
+                  disabled={submitting || deleting}
+                  onClick={() => {
+                    window.location.href = `/api/tasks/${encodeURIComponent(task.id)}/export`;
+                  }}
+                >
+                  Export
+                </WButton>
+              )}
+            </>
+          }
+          right={
+            <>
               <WButton
-                disabled={submitting || deleting}
+                disabled={submitting || deleting || selectedTemplate === ""}
                 onClick={() => {
-                  if (
-                    window.confirm(`Delete "${task?.name}" and its snapshots?`)
-                  ) {
-                    onDelete();
-                  }
+                  onDeleteTemplate(Number(selectedTemplate));
+                  setSelectedTemplate("");
                 }}
               >
-                {deleting ? "Deleting..." : "Delete"}
+                Delete Selected Template
               </WButton>
-            )}
-
-            {task && (
               <WButton
-                disabled={submitting || deleting}
+                disabled={submitting || deleting || !name.trim()}
                 onClick={() => {
-                  window.location.href = `/api/tasks/${encodeURIComponent(task.id)}/export`;
+                  onSaveTemplate();
+                  setSelectedTemplate(String(templates.length));
                 }}
               >
-                Export
+                Save as Template
               </WButton>
-            )}
-          </div>
-          <div>
-            <WButton
-              disabled={submitting || deleting || selectedTemplate === ""}
-              onClick={() => {
-                onDeleteTemplate(Number(selectedTemplate));
-                setSelectedTemplate("");
-              }}
-            >
-              Delete Selected Template
-            </WButton>
-            <WButton
-              disabled={submitting || deleting || !name.trim()}
-              onClick={() => {
-                onSaveTemplate();
-                setSelectedTemplate(String(templates.length));
-              }}
-            >
-              Save as Template
-            </WButton>
-          </div>
-        </div>
+            </>
+          }
+        />
       </div>
     </form>
   );
