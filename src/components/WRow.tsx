@@ -12,7 +12,7 @@ export const WRow = ({ left, right }: WRowProps) => {
         display: "flex",
         flexWrap: "wrap",
         justifyContent: "space-between",
-        gap: 8,
+        gap: 1,
       }}
     >
       <div>{left}</div>

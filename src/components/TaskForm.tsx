@@ -197,7 +197,7 @@ export const TaskForm = ({
 
         <WRow
           left={
-            <>
+            <div style={{ display: "flex", gap: 1 }}>
               {!task && (
                 <>
                   <WButton
@@ -247,10 +247,10 @@ export const TaskForm = ({
                   Export
                 </WButton>
               )}
-            </>
+            </div>
           }
           right={
-            <>
+            <div style={{ display: "flex", gap: 1 }}>
               <WButton
                 disabled={submitting || deleting || selectedTemplate === ""}
                 onClick={() => {
@@ -269,7 +269,7 @@ export const TaskForm = ({
               >
                 Save as Template
               </WButton>
-            </>
+            </div>
           }
         />
       </div>

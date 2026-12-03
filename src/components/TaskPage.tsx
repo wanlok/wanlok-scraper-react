@@ -91,15 +91,19 @@ export const TaskPage = () => {
       />
       <WTabPanel id="task" value={tab}>
         {tab === "snapshots" ? (
-          <>
-            <WButton onClick={handleRun} disabled={running}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+            <WButton
+              onClick={handleRun}
+              disabled={running}
+              style={{ alignSelf: "flex-start" }}
+            >
               Run
             </WButton>
             {runError && <WError error={runError} />}
             <TaskSnapshotList
               snapshots={task ? (task.snapshots ?? []) : draftSnapshots}
             />
-          </>
+          </div>
         ) : (
           <div
             style={{

@@ -14,6 +14,7 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
     <ul
       style={{
         listStyle: "none",
+        margin: 0,
         paddingLeft: 0,
         display: "flex",
         flexDirection: "column",
