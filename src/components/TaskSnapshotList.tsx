@@ -1,3 +1,4 @@
+import { colours } from "../colours";
 import type { Snapshot } from "../types";
 
 interface TaskSnapshotListProps {
@@ -24,7 +25,7 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
           <details>
             <summary
               style={{
-                background: "#EEEEEE",
+                background: colours.lightGrey,
                 padding: "16px",
                 cursor: "pointer",
               }}
@@ -49,7 +50,7 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
                 )}
               </span>
             </summary>
-            <div style={{ background: "#DDDDDD", padding: "16px" }}>
+            <div style={{ background: colours.grey, padding: "16px" }}>
               <pre style={{ margin: 0 }}>
                 {JSON.stringify(snapshot.error ?? snapshot.data, null, 2)}
               </pre>

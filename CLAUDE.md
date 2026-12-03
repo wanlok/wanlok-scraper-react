@@ -4,7 +4,7 @@ A React + Vite web page for the scraper app. In dev, `/api` is proxied to the ph
 
 ## Rules
 
-- **Colours:** write every colour as a 6-character uppercase hex, e.g. `#EEEEEE`. No 3-character hex, no lowercase, no `rgb()` or named colours.
+- **Colours:** write every colour as a 6-character uppercase hex, e.g. `#EEEEEE`. No 3-character hex, no lowercase, no `rgb()` or named colours. Define colours only in `src/colours.ts` and use them from there.
 - **HTML:** it must be valid per the HTML spec, e.g. only phrasing content inside `<summary>`. Use a `<span>` with `display: block`, not a `<div>`.
 - **Components:** use arrow functions and named exports, no default exports.
 - **Wrappers:** the `W` prefix (`WButton`, `WField`, ...) is for small reusable wrapper components in `src/components`.
