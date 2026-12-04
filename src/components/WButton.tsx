@@ -38,7 +38,8 @@ export const tabStyle: WStyle = {
     ...clearStyle.regular,
     paddingLeft: 16,
     paddingRight: 16,
-    height: 40,
+    width: 100,
+    height: 100,
     borderTop: "none",
     borderLeft: "none",
     borderRight: "none",
@@ -51,9 +52,6 @@ export const tabStyle: WStyle = {
 export const selectedTabStyle: WStyle = {
   regular: {
     ...tabStyle.regular,
-    borderTop: `${colours.black} solid 1px`,
-    borderLeft: `${colours.black} solid 1px`,
-    borderRight: `${colours.black} solid 1px`,
   },
   hover: tabStyle.hover,
 };
