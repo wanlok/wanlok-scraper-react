@@ -1,17 +1,12 @@
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type TextareaHTMLAttributes,
-} from "react";
-import { colours } from "../colours";
+import { useLayoutEffect, useRef, type TextareaHTMLAttributes } from "react";
+import { useInputStyle } from "../hooks/useInputStyle";
 
 export const TextInput = ({
   style,
   ...props
 }: TextareaHTMLAttributes<HTMLTextAreaElement>) => {
   const ref = useRef<HTMLTextAreaElement>(null);
-  const [focused, setFocused] = useState(false);
+  const input = useInputStyle<HTMLTextAreaElement>(props);
 
   useLayoutEffect(() => {
     const fitHeight = () => {
@@ -33,32 +28,13 @@ export const TextInput = ({
     <textarea
       {...props}
       style={{
-        width: "100%",
-        boxSizing: "border-box",
+        ...input.style,
         resize: "none",
         overflow: "hidden",
-        fontSize: 16,
-        fontFamily: "inherit",
-        minHeight: 40,
-        lineHeight: "24px",
-        paddingTop: 7,
-        paddingBottom: 7,
-        paddingLeft: 8,
-        paddingRight: 8,
-        borderRadius: 0,
-        border: `1px solid ${colours.grey}`,
-        outline: focused ? `1px solid ${colours.black}` : "none",
-        outlineOffset: -1,
         ...style,
       }}
-      onFocus={(event) => {
-        setFocused(true);
-        props.onFocus?.(event);
-      }}
-      onBlur={(event) => {
-        setFocused(false);
-        props.onBlur?.(event);
-      }}
+      onFocus={input.onFocus}
+      onBlur={input.onBlur}
       ref={ref}
     />
   );

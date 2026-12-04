@@ -23,10 +23,10 @@ export const defaultStyle: WStyle = {
     paddingLeft: 16,
     paddingRight: 16,
     height: 40,
-    backgroundColor: colours.lightGrey,
+    backgroundColor: colours.grey,
   },
   hover: {
-    backgroundColor: colours.grey,
+    backgroundColor: colours.darkGrey,
   },
   disabled: {
     color: colours.darkGrey,
