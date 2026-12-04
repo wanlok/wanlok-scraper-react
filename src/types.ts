@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 
-// A style with a state: `hover` is laid over `regular` while the mouse is over the element.
+// A style with states: `hover` is laid over `regular` while the mouse is over the element, and
+// `disabled` while it is disabled (when there is no hover).
 export interface WStyle {
   regular: CSSProperties;
   hover?: CSSProperties;
+  disabled?: CSSProperties;
 }
 
 // A data selector is a CSS selector, or one container selector mapped to named field selectors.

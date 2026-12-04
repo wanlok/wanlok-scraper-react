@@ -11,7 +11,7 @@ export const clearStyle: WStyle = {
     margin: 0,
     padding: 0,
     font: "inherit",
-    color: "inherit",
+    color: colours.black,
     cursor: "pointer",
   },
 };
@@ -26,6 +26,10 @@ export const defaultStyle: WStyle = {
   },
   hover: {
     backgroundColor: colours.grey,
+  },
+  disabled: {
+    color: colours.darkGrey,
+    cursor: "default",
   },
 };
 
@@ -78,6 +82,7 @@ export const WButton = ({
         ...resetHover,
         ...wStyle?.regular,
         ...(hovered && !props.disabled ? wStyle?.hover : undefined),
+        ...(props.disabled ? wStyle?.disabled : undefined),
         ...style,
       }}
       {...props}
