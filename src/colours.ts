@@ -3,4 +3,5 @@ export const colours = {
   darkGrey: "#CCCCCC",
   grey: "#DDDDDD",
   lightGrey: "#EEEEEE",
+  white: "#FFFFFF",
 };

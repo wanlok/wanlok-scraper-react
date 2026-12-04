@@ -8,6 +8,7 @@ import { TaskSnapshotList } from "./TaskSnapshotList";
 import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
+import { bottomBarStyle, WRow } from "./WRow";
 import { WTabList } from "./WTabList";
 import { WTabPanel } from "./WTabPanel";
 
@@ -80,7 +81,9 @@ export const TaskPage = () => {
   }
 
   return (
-    <>
+    <div
+      style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
+    >
       <WTabList
         id="task"
         tabs={tabs}
@@ -89,44 +92,49 @@ export const TaskPage = () => {
           setSearchParams(value === defaultTab ? {} : { tab: value })
         }
       />
-      <WTabPanel id="task" value={tab}>
+      <WTabPanel
+        id="task"
+        value={tab}
+        style={{ flex: 1, display: "flex", flexDirection: "column" }}
+      >
         {tab === "snapshots" ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
-            <WButton
-              onClick={handleRun}
-              disabled={running}
-              style={{ alignSelf: "flex-start" }}
-            >
-              Run
-            </WButton>
-            {runError && <WError error={runError} />}
+          <div
+            style={{
+              flex: 1,
+              display: "flex",
+              flexDirection: "column",
+              gap: 1,
+            }}
+          >
             <TaskSnapshotList
               snapshots={task ? (task.snapshots ?? []) : draftSnapshots}
             />
-          </div>
-        ) : (
-          <div
-            style={{
-              paddingLeft: 16,
-              paddingRight: 16,
-            }}
-          >
-            <TaskForm
-              task={task ?? undefined}
-              fields={fields}
-              onFieldsChange={setFields}
-              onSubmit={handleSubmit}
-              submitting={saving}
-              error={saveError ?? removeError}
-              onDelete={task ? handleDelete : undefined}
-              deleting={removing}
-              templates={templates}
-              onSaveTemplate={() => addTemplate(fields)}
-              onDeleteTemplate={removeTemplate}
+            {runError && <WError error={runError} />}
+            <WRow
+              style={bottomBarStyle}
+              left={
+                <WButton onClick={handleRun} disabled={running}>
+                  Run
+                </WButton>
+              }
             />
           </div>
+        ) : (
+          <TaskForm
+            task={task ?? undefined}
+            fields={fields}
+            onFieldsChange={setFields}
+            onSubmit={handleSubmit}
+            submitting={saving}
+            error={saveError ?? removeError}
+            onDelete={task ? handleDelete : undefined}
+            deleting={removing}
+            templates={templates}
+            onSaveTemplate={() => addTemplate(fields)}
+            onDeleteTemplate={removeTemplate}
+          />
         )}
       </WTabPanel>
-    </>
+    </div>
   );
 };

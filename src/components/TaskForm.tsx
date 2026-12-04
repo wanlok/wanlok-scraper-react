@@ -12,7 +12,7 @@ import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
 import { WRadioGroup } from "./WRadioGroup";
-import { WRow } from "./WRow";
+import { bottomBarStyle, WRow } from "./WRow";
 
 const scheduledOptions: { value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
@@ -103,8 +103,13 @@ export const TaskForm = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ flex: 1 }}>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <form
+      onSubmit={handleSubmit}
+      style={{ flex: 1, display: "flex", flexDirection: "column" }}
+    >
+      <div
+        style={{ flex: 1, display: "flex", flexDirection: "column", gap: 16 }}
+      >
         <WField label="Template" htmlFor="task-template">
           <SelectInput
             id="task-template"
@@ -196,6 +201,7 @@ export const TaskForm = ({
         )}
 
         <WRow
+          style={bottomBarStyle}
           left={
             <div style={{ display: "flex", gap: 1 }}>
               {!task && (
