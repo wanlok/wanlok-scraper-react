@@ -6,8 +6,7 @@ export const bottomBarStyle: CSSProperties = {
   position: "sticky",
   bottom: 0,
   backgroundColor: colours.white,
-  paddingTop: 8,
-  paddingBottom: 8,
+  paddingBottom: 16,
   paddingLeft: 16,
   paddingRight: 16,
 };
@@ -23,14 +22,26 @@ export const WRow = ({ left, right, style }: WRowProps) => {
     <div
       style={{
         display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-        gap: 1,
+        flexDirection: "column",
+        gap: 16,
         ...style,
       }}
     >
-      <div>{left}</div>
-      <div>{right}</div>
+      <span
+        aria-hidden="true"
+        style={{ height: 1, backgroundColor: colours.darkGrey }}
+      />
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          gap: 1,
+        }}
+      >
+        <div>{left}</div>
+        <div>{right}</div>
+      </div>
     </div>
   );
 };

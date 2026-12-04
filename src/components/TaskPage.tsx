@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { colours } from "../colours";
 import { useTask } from "../hooks/useTask";
 import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
@@ -85,6 +86,7 @@ export const TaskPage = () => {
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
     >
       <WTabList
+        style={{ position: "sticky", top: 0, backgroundColor: colours.white }}
         id="task"
         tabs={tabs}
         value={tab}

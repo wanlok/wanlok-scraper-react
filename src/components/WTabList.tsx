@@ -1,4 +1,4 @@
-import { Fragment, type KeyboardEvent } from "react";
+import { Fragment, type CSSProperties, type KeyboardEvent } from "react";
 import { colours } from "../colours";
 import { selectedTabStyle, tabStyle, WButton } from "./WButton";
 
@@ -12,6 +12,7 @@ interface WTabListProps<T extends string> {
   tabs: WTabListTab<T>[];
   value: T;
   onChange: (value: T) => void;
+  style?: CSSProperties;
 }
 
 export const WTabList = <T extends string>({
@@ -19,6 +20,7 @@ export const WTabList = <T extends string>({
   tabs,
   value,
   onChange,
+  style,
 }: WTabListProps<T>) => {
   const handleKeyDown = (event: KeyboardEvent, index: number) => {
     let next: number;
@@ -44,7 +46,7 @@ export const WTabList = <T extends string>({
   };
 
   return (
-    <div role="tablist" style={{ display: "flex" }}>
+    <div role="tablist" style={{ display: "flex", ...style }}>
       {tabs.map((tab, index) => {
         const selected = tab.value === value;
         return (
