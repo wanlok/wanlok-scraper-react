@@ -85,15 +85,33 @@ export const TaskPage = () => {
     <div
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
     >
-      <WTabList
-        style={{ position: "sticky", top: 0, backgroundColor: colours.white }}
-        id="task"
-        tabs={tabs}
-        value={tab}
-        onChange={(value) =>
-          setSearchParams(value === defaultTab ? {} : { tab: value })
-        }
-      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          position: "sticky",
+          top: 0,
+          backgroundColor: colours.white,
+        }}
+      >
+        <WTabList
+          id="task"
+          tabs={tabs}
+          value={tab}
+          onChange={(value) =>
+            setSearchParams(value === defaultTab ? {} : { tab: value })
+          }
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            height: 1,
+            backgroundColor: colours.darkGrey,
+            marginLeft: 16,
+            marginRight: 16,
+          }}
+        />
+      </div>
       <WTabPanel
         id="task"
         value={tab}

@@ -29,7 +29,7 @@ export const WRow = ({ left, right, style }: WRowProps) => {
     >
       <span
         aria-hidden="true"
-        style={{ height: 1, backgroundColor: colours.darkGrey }}
+        style={{ height: 1, backgroundColor: colours.grey }}
       />
       <div
         style={{

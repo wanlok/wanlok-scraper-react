@@ -58,7 +58,7 @@ export const WTabList = <T extends string>({
                   width: 1,
                   marginTop: 16,
                   marginBottom: 16,
-                  backgroundColor: colours.darkGrey,
+                  backgroundColor: colours.grey,
                 }}
               />
             )}

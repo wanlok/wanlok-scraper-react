@@ -107,94 +107,101 @@ export const TaskForm = ({
       onSubmit={handleSubmit}
       style={{ flex: 1, display: "flex", flexDirection: "column" }}
     >
-      <div
-        style={{ flex: 1, display: "flex", flexDirection: "column", gap: 16 }}
-      >
-        <WField label="Template" htmlFor="task-template">
-          <SelectInput
-            id="task-template"
-            options={[
-              { value: "", label: "Select a template" },
-              ...templates.map((template, index) => ({
-                value: String(index),
-                label: template.name,
-              })),
-            ]}
-            value={selectedTemplate}
-            onChange={(value) => {
-              setSelectedTemplate(value);
-              if (value !== "") {
-                onFieldsChange(templates[Number(value)]);
+      <div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            padding: 16,
+            gap: 16,
+          }}
+        >
+          <WField label="Template" htmlFor="task-template">
+            <SelectInput
+              id="task-template"
+              options={[
+                { value: "", label: "Select a template" },
+                ...templates.map((template, index) => ({
+                  value: String(index),
+                  label: template.name,
+                })),
+              ]}
+              value={selectedTemplate}
+              onChange={(value) => {
+                setSelectedTemplate(value);
+                if (value !== "") {
+                  onFieldsChange(templates[Number(value)]);
+                }
+              }}
+            />
+          </WField>
+
+          <WField label="Name" htmlFor="task-name">
+            <TextInput
+              id="task-name"
+              rows={1}
+              cols={60}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+            />
+          </WField>
+
+          <WField label="URL" htmlFor="task-url">
+            <TextInput
+              id="task-url"
+              rows={1}
+              cols={60}
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://"
+              spellCheck={false}
+              required
+            />
+          </WField>
+
+          <WField
+            label="Page selector (optional, JSON)"
+            htmlFor="task-page-selector"
+          >
+            <TextInput
+              id="task-page-selector"
+              rows={4}
+              cols={60}
+              value={pageSelector}
+              onChange={(e) => setPageSelector(e.target.value)}
+              placeholder={'{ ".pagination a": "page" }'}
+              spellCheck={false}
+            />
+          </WField>
+
+          <WField
+            label="Data selector (a CSS selector, or JSON)"
+            htmlFor="task-data-selector"
+          >
+            <TextInput
+              id="task-data-selector"
+              rows={8}
+              cols={60}
+              value={dataSelector}
+              onChange={(e) => setDataSelector(e.target.value)}
+              placeholder={
+                'p.name\n\nor\n\n{ "div.card": { "name": "h6.card-title", "price": ".price" } }'
               }
-            }}
-          />
-        </WField>
+              spellCheck={false}
+              required
+            />
+          </WField>
 
-        <WField label="Name" htmlFor="task-name">
-          <TextInput
-            id="task-name"
-            rows={1}
-            cols={60}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required
-          />
-        </WField>
-
-        <WField label="URL" htmlFor="task-url">
-          <TextInput
-            id="task-url"
-            rows={1}
-            cols={60}
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder="https://"
-            spellCheck={false}
-            required
-          />
-        </WField>
-
-        <WField
-          label="Page selector (optional, JSON)"
-          htmlFor="task-page-selector"
-        >
-          <TextInput
-            id="task-page-selector"
-            rows={4}
-            cols={60}
-            value={pageSelector}
-            onChange={(e) => setPageSelector(e.target.value)}
-            placeholder={'{ ".pagination a": "page" }'}
-            spellCheck={false}
-          />
-        </WField>
-
-        <WField
-          label="Data selector (a CSS selector, or JSON)"
-          htmlFor="task-data-selector"
-        >
-          <TextInput
-            id="task-data-selector"
-            rows={8}
-            cols={60}
-            value={dataSelector}
-            onChange={(e) => setDataSelector(e.target.value)}
-            placeholder={
-              'p.name\n\nor\n\n{ "div.card": { "name": "h6.card-title", "price": ".price" } }'
-            }
-            spellCheck={false}
-            required
-          />
-        </WField>
-
-        <WField label="Scheduled" htmlFor="scheduled-yes">
-          <WRadioGroup
-            name="scheduled"
-            options={scheduledOptions}
-            value={scheduled}
-            onChange={setScheduled}
-          />
-        </WField>
+          <WField label="Scheduled" htmlFor="scheduled-yes">
+            <WRadioGroup
+              name="scheduled"
+              options={scheduledOptions}
+              value={scheduled}
+              onChange={setScheduled}
+            />
+          </WField>
+        </div>
 
         {(inputError ?? error) && (
           <p role="alert">Error: {inputError ?? error}</p>

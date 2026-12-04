@@ -19,6 +19,7 @@ export const clearStyle: WStyle = {
 export const defaultStyle: WStyle = {
   regular: {
     ...clearStyle.regular,
+    fontSize: 16,
     paddingLeft: 16,
     paddingRight: 16,
     height: 40,
@@ -36,6 +37,7 @@ export const defaultStyle: WStyle = {
 export const tabStyle: WStyle = {
   regular: {
     ...clearStyle.regular,
+    fontSize: 16,
     paddingLeft: 16,
     paddingRight: 16,
     width: 100,
@@ -45,7 +47,7 @@ export const tabStyle: WStyle = {
     borderRight: "none",
   },
   hover: {
-    backgroundColor: colours.grey,
+    backgroundColor: colours.lightGrey,
   },
 };
 
