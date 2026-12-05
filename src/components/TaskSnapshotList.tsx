@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { useIsMobile } from "../hooks/useIsMobile";
 import type { Snapshot } from "../types";
 import { Separator } from "./Separator";
-import { WButton } from "./WButton";
+import { tabStyle, WButton } from "./WButton";
 
 interface TaskSnapshotListProps {
   snapshots: Snapshot[];
@@ -12,7 +12,7 @@ const rowStyle: CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: 8,
-  padding: 16,
+  paddingLeft: 16,
 };
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -34,17 +34,18 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
     flexDirection: isMobile ? "column" : "row",
     gap: 8,
   };
+
   const columnStyle: CSSProperties = {
     flex: isMobile ? undefined : "1 1 0",
     minWidth: 0,
     overflowWrap: "anywhere",
   };
+
   const actionsStyle: CSSProperties = {
-    flex: isMobile ? "0 1 auto" : "0 0 230px",
+    flex: isMobile ? "0 1 auto" : "0 0 303px",
     minWidth: 0,
     display: "flex",
     flexWrap: "wrap",
-    gap: 1,
   };
 
   return (
@@ -55,7 +56,14 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
         <>
           {!isMobile && (
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={rowStyle}>
+              <div
+                style={{
+                  ...rowStyle,
+                  paddingTop: 16,
+                  paddingBottom: 16,
+                  fontWeight: "bold",
+                }}
+              >
                 <div style={detailsStyle}>
                   <span style={columnStyle}>Date/Time</span>
                   <span style={columnStyle}>Status</span>
@@ -96,9 +104,21 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
                     </span>
                   </div>
                   <div style={actionsStyle}>
-                    <WButton>Details</WButton>
-                    <WButton>Test A</WButton>
-                    <WButton>Test B</WButton>
+                    <Separator
+                      vertical
+                      style={{ marginTop: 16, marginBottom: 16 }}
+                    />
+                    <WButton wStyle={tabStyle}>Details</WButton>
+                    <Separator
+                      vertical
+                      style={{ marginTop: 16, marginBottom: 16 }}
+                    />
+                    <WButton wStyle={tabStyle}>Test A</WButton>
+                    <Separator
+                      vertical
+                      style={{ marginTop: 16, marginBottom: 16 }}
+                    />
+                    <WButton wStyle={tabStyle}>Test B</WButton>
                   </div>
                 </div>
               </li>

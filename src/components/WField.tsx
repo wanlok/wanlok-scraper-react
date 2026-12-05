@@ -16,7 +16,9 @@ export const WField = ({ label, htmlFor, children }: WFieldProps) => {
         gap: 8,
       }}
     >
-      <label htmlFor={htmlFor}>{label}</label>
+      <label htmlFor={htmlFor} style={{ fontWeight: "bold" }}>
+        {label}
+      </label>
       {children}
     </div>
   );
