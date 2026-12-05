@@ -18,7 +18,7 @@ export const fieldsFromTask = (task?: Task): TaskFields => {
     pageSelector: stringifySelector(task?.page_selector),
     skipPage1: task?.skip_page_1 === false ? "no" : "yes",
     dataSelector: stringifySelector(task?.data_selector),
-    scheduled: task?.scheduled === false ? "no" : "yes",
+    scheduled: task === undefined || task.scheduled === false ? "no" : "yes",
   };
 };
 
