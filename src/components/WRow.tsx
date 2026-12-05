@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { colours } from "../colours";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { Separator } from "./Separator";
 
 export const bottomBarStyle: CSSProperties = {
@@ -16,8 +17,15 @@ interface WRowProps {
 }
 
 export const WRow = ({ left, right, style }: WRowProps) => {
+  const { ref, isMobile } = useIsMobile<HTMLDivElement>();
+  const sideStyle: CSSProperties = {
+    display: isMobile ? "contents" : "flex",
+    gap: 1,
+  };
+
   return (
     <div
+      ref={ref}
       style={{
         display: "flex",
         flexDirection: "column",
@@ -28,7 +36,8 @@ export const WRow = ({ left, right, style }: WRowProps) => {
       <Separator />
       <div
         style={{
-          display: "flex",
+          display: isMobile ? "grid" : "flex",
+          gridTemplateColumns: "repeat(auto-fit, minmax(40%, 1fr))",
           flexWrap: "wrap",
           justifyContent: "space-between",
           gap: 1,
@@ -37,8 +46,8 @@ export const WRow = ({ left, right, style }: WRowProps) => {
           paddingRight: 16,
         }}
       >
-        <div>{left}</div>
-        <div>{right}</div>
+        <div style={sideStyle}>{left}</div>
+        <div style={sideStyle}>{right}</div>
       </div>
     </div>
   );

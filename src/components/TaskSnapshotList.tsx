@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { useWidth } from "../hooks/useWidth";
+import { useIsMobile } from "../hooks/useIsMobile";
 import type { Snapshot } from "../types";
 import { Separator } from "./Separator";
 import { WButton } from "./WButton";
@@ -25,8 +25,7 @@ const formatDate = (value: string) => {
 };
 
 export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
-  const { ref, width } = useWidth<HTMLDivElement>();
-  const isMobile = width < 670;
+  const { ref, isMobile } = useIsMobile<HTMLDivElement>();
 
   const detailsStyle: CSSProperties = {
     flex: "1 1 0",

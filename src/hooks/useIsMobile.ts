@@ -1,15 +1,17 @@
 import { useLayoutEffect, useRef, useState } from "react";
 
-export const useWidth = <T extends HTMLElement>() => {
+const breakpoint = 800;
+
+export const useIsMobile = <T extends HTMLElement>() => {
   const ref = useRef<T>(null);
-  const [width, setWidth] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) {
       return;
     }
-    const measure = () => setWidth(element.clientWidth);
+    const measure = () => setIsMobile(element.clientWidth < breakpoint);
 
     measure();
     const observer = new ResizeObserver(measure);
@@ -17,5 +19,5 @@ export const useWidth = <T extends HTMLElement>() => {
     return () => observer.disconnect();
   }, []);
 
-  return { ref, width };
+  return { ref, isMobile };
 };

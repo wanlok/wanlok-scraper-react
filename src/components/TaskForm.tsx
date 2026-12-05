@@ -15,7 +15,7 @@ import { WField } from "./WField";
 import { WRadioGroup } from "./WRadioGroup";
 import { bottomBarStyle, WRow } from "./WRow";
 
-const yesNoOptions:{ value: YesNo; label: string }[] = [
+const yesNoOptions: { value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
   { value: "no", label: "No" },
 ];
@@ -225,7 +225,7 @@ export const TaskForm = ({
         <WRow
           style={bottomBarStyle}
           left={
-            <div style={{ display: "flex", gap: 1 }}>
+            <>
               {!task && (
                 <>
                   <WButton
@@ -275,39 +275,35 @@ export const TaskForm = ({
                   Export
                 </WButton>
               )}
-            </div>
+            </>
           }
           right={
-            <div style={{ display: "flex", gap: 16 }}>
-              <div style={{ display: "flex", gap: 1 }}>
-                <WButton
-                  disabled={submitting || deleting || testing}
-                  onClick={() => testPages(fields)}
-                >
-                  {testing ? "Testing..." : "Test Pages"}
-                </WButton>
-              </div>
-              <div style={{ display: "flex", gap: 1 }}>
-                <WButton
-                  disabled={submitting || deleting || selectedTemplate === ""}
-                  onClick={() => {
-                    onDeleteTemplate(Number(selectedTemplate));
-                    setSelectedTemplate("");
-                  }}
-                >
-                  Delete Selected Template
-                </WButton>
-                <WButton
-                  disabled={submitting || deleting || !name.trim()}
-                  onClick={() => {
-                    onSaveTemplate();
-                    setSelectedTemplate(String(templates.length));
-                  }}
-                >
-                  Save as Template
-                </WButton>
-              </div>
-            </div>
+            <>
+              <WButton
+                disabled={submitting || deleting || testing}
+                onClick={() => testPages(fields)}
+              >
+                {testing ? "Testing..." : "Test Pages"}
+              </WButton>
+              <WButton
+                disabled={submitting || deleting || selectedTemplate === ""}
+                onClick={() => {
+                  onDeleteTemplate(Number(selectedTemplate));
+                  setSelectedTemplate("");
+                }}
+              >
+                Delete Selected Template
+              </WButton>
+              <WButton
+                disabled={submitting || deleting || !name.trim()}
+                onClick={() => {
+                  onSaveTemplate();
+                  setSelectedTemplate(String(templates.length));
+                }}
+              >
+                Save as Template
+              </WButton>
+            </>
           }
         />
       </div>
