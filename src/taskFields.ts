@@ -16,6 +16,7 @@ export const fieldsFromTask = (task?: Task): TaskFields => {
     name: task?.name ?? "",
     url: task?.url ?? "",
     pageSelector: stringifySelector(task?.page_selector),
+    skipPage1: task?.skip_page_1 === false ? "no" : "yes",
     dataSelector: stringifySelector(task?.data_selector),
     scheduled: task?.scheduled === false ? "no" : "yes",
   };
@@ -39,7 +40,7 @@ export const parseObject = (
   return value as Record<string, unknown>;
 };
 
-const parsePageSelector = (
+export const parsePageSelector = (
   text: string,
 ): Record<string, string> | undefined => {
   const trimmed = text.trim();
@@ -69,5 +70,6 @@ export const toTaskInput = (fields: TaskFields): TaskInput => {
   if (pageSelector) {
     input.page_selector = pageSelector;
   }
+  input.skip_page_1 = fields.skipPage1 === "yes";
   return input;
 };

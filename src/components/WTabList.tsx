@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties, type KeyboardEvent } from "react";
-import { colours } from "../colours";
+import { Separator } from "./Separator";
 import { selectedTabStyle, tabStyle, WButton } from "./WButton";
 
 interface WTabListTab<T extends string> {
@@ -52,15 +52,7 @@ export const WTabList = <T extends string>({
         return (
           <Fragment key={tab.value}>
             {index > 0 && (
-              <span
-                aria-hidden="true"
-                style={{
-                  width: 1,
-                  marginTop: 16,
-                  marginBottom: 16,
-                  backgroundColor: colours.grey,
-                }}
-              />
+              <Separator vertical style={{ marginTop: 16, marginBottom: 16 }} />
             )}
             <WButton
               id={`${id}-tab-${tab.value}`}

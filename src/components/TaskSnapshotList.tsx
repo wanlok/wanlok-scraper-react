@@ -1,9 +1,26 @@
-import { colours } from "../colours";
+import type { CSSProperties } from "react";
 import type { Snapshot } from "../types";
+import { Separator } from "./Separator";
+import { WButton } from "./WButton";
 
 interface TaskSnapshotListProps {
   snapshots: Snapshot[];
 }
+
+const columnStyle: CSSProperties = {
+  flex: "1 1 calc((400px - 100%) * 999)",
+  minWidth: 0,
+  overflowWrap: "anywhere",
+};
+
+const pad = (value: number) => String(value).padStart(2, "0");
+
+const formatDate = (value: string) => {
+  const date = new Date(value);
+  const day = `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
+  const time = `${pad(date.getHours() % 12 || 12)}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  return `${day} ${time} ${date.getHours() < 12 ? "AM" : "PM"}`;
+};
 
 export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
   if (snapshots.length === 0) {
@@ -21,42 +38,55 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
         gap: 1,
       }}
     >
-      {snapshots.map((snapshot) => (
-        <li key={snapshot.date}>
-          <details>
-            <summary
+      {snapshots.map((snapshot, index) => (
+        <li
+          key={snapshot.date}
+          style={{ display: "flex", flexDirection: "column" }}
+        >
+          {index > 0 && (
+            <Separator style={{ marginLeft: 16, marginRight: 16 }} />
+          )}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: 16,
+            }}
+          >
+            <div
               style={{
-                background: colours.lightGrey,
-                padding: "16px",
-                cursor: "pointer",
+                flex: "1 1 0",
+                minWidth: 170,
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 8,
               }}
             >
-              <span
-                style={{
-                  display: "inline-block",
-                  verticalAlign: "top",
-                  marginLeft: "4px",
-                }}
-              >
-                <span style={{ display: "block" }}>
-                  {new Date(snapshot.date).toLocaleString()}
-                </span>
-                <span style={{ display: "block" }}>{snapshot.status}</span>
-                {snapshot.data && (
-                  <span style={{ display: "block" }}>
-                    {snapshot.data.length === 1
-                      ? "1 item"
-                      : `${snapshot.data.length} items`}
-                  </span>
-                )}
+              <span style={columnStyle}>{formatDate(snapshot.date)}</span>
+              <span style={columnStyle}>{snapshot.status}</span>
+              <span style={columnStyle}>
+                {snapshot.data &&
+                  (snapshot.data.length === 1
+                    ? "1 item"
+                    : `${snapshot.data.length} items`)}
               </span>
-            </summary>
-            <div style={{ background: colours.grey, padding: "16px" }}>
-              <pre style={{ margin: 0 }}>
-                {JSON.stringify(snapshot.error ?? snapshot.data, null, 2)}
-              </pre>
             </div>
-          </details>
+            <div
+              style={{
+                flex: "0 1 auto",
+                minWidth: 0,
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "flex-end",
+                gap: 1,
+              }}
+            >
+              <WButton>Details</WButton>
+              <WButton>Test A</WButton>
+              <WButton>Test B</WButton>
+            </div>
+          </div>
         </li>
       ))}
     </ul>

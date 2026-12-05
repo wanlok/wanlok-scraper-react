@@ -4,6 +4,7 @@ import { colours } from "../colours";
 import { useTask } from "../hooks/useTask";
 import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
+import { Separator } from "./Separator";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
 import { WButton } from "./WButton";
@@ -102,15 +103,7 @@ export const TaskPage = () => {
             setSearchParams(value === defaultTab ? {} : { tab: value })
           }
         />
-        <span
-          aria-hidden="true"
-          style={{
-            height: 1,
-            backgroundColor: colours.darkGrey,
-            marginLeft: 16,
-            marginRight: 16,
-          }}
-        />
+        <Separator />
       </div>
       <WTabPanel
         id="task"

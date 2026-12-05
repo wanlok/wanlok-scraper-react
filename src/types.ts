@@ -16,6 +16,7 @@ export interface TaskInput {
   name: string;
   url: string;
   page_selector?: Record<string, string>;
+  skip_page_1?: boolean;
   data_selector: DataSelector;
   scheduled: boolean;
 }
@@ -36,6 +37,7 @@ export interface TaskFields {
   name: string;
   url: string;
   pageSelector: string;
+  skipPage1: YesNo;
   dataSelector: string;
   scheduled: YesNo;
 }

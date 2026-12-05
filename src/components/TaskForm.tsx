@@ -1,4 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useTestPages } from "../hooks/useTestPages";
 import { parseObject, stringifySelector, toTaskInput } from "../taskFields";
 import type {
   DataSelector,
@@ -14,7 +15,7 @@ import { WField } from "./WField";
 import { WRadioGroup } from "./WRadioGroup";
 import { bottomBarStyle, WRow } from "./WRow";
 
-const scheduledOptions: { value: YesNo; label: string }[] = [
+const yesNoOptions:{ value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
   { value: "no", label: "No" },
 ];
@@ -50,11 +51,14 @@ export const TaskForm = ({
   onSaveTemplate,
   onDeleteTemplate,
 }: TaskFormProps) => {
-  const { name, url, pageSelector, dataSelector, scheduled } = fields;
+  const { name, url, pageSelector, skipPage1, dataSelector, scheduled } =
+    fields;
   const setName = (value: string) => onFieldsChange({ ...fields, name: value });
   const setUrl = (value: string) => onFieldsChange({ ...fields, url: value });
   const setPageSelector = (value: string) =>
     onFieldsChange({ ...fields, pageSelector: value });
+  const setSkipPage1 = (value: YesNo) =>
+    onFieldsChange({ ...fields, skipPage1: value });
   const setDataSelector = (value: string) =>
     onFieldsChange({ ...fields, dataSelector: value });
   const setScheduled = (value: YesNo) =>
@@ -63,6 +67,7 @@ export const TaskForm = ({
   // The index of the chosen template in `templates`, or "" for none.
   const [selectedTemplate, setSelectedTemplate] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+  const { testPages, testing } = useTestPages();
 
   const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -78,6 +83,7 @@ export const TaskForm = ({
         pageSelector: stringifySelector(
           value.page_selector as Record<string, string>,
         ),
+        skipPage1: value.skip_page_1 === false ? "no" : "yes",
         dataSelector: stringifySelector(value.data_selector as DataSelector),
         scheduled: value.scheduled === false ? "no" : "yes",
       });
@@ -175,6 +181,15 @@ export const TaskForm = ({
             />
           </WField>
 
+          <WField label="Skip page 1" htmlFor="skip-page-1-yes">
+            <WRadioGroup
+              name="skip-page-1"
+              options={yesNoOptions}
+              value={skipPage1}
+              onChange={setSkipPage1}
+            />
+          </WField>
+
           <WField
             label="Data selector (a CSS selector, or JSON)"
             htmlFor="task-data-selector"
@@ -196,7 +211,7 @@ export const TaskForm = ({
           <WField label="Scheduled" htmlFor="scheduled-yes">
             <WRadioGroup
               name="scheduled"
-              options={scheduledOptions}
+              options={yesNoOptions}
               value={scheduled}
               onChange={setScheduled}
             />
@@ -263,25 +278,35 @@ export const TaskForm = ({
             </div>
           }
           right={
-            <div style={{ display: "flex", gap: 1 }}>
-              <WButton
-                disabled={submitting || deleting || selectedTemplate === ""}
-                onClick={() => {
-                  onDeleteTemplate(Number(selectedTemplate));
-                  setSelectedTemplate("");
-                }}
-              >
-                Delete Selected Template
-              </WButton>
-              <WButton
-                disabled={submitting || deleting || !name.trim()}
-                onClick={() => {
-                  onSaveTemplate();
-                  setSelectedTemplate(String(templates.length));
-                }}
-              >
-                Save as Template
-              </WButton>
+            <div style={{ display: "flex", gap: 16 }}>
+              <div style={{ display: "flex", gap: 1 }}>
+                <WButton
+                  disabled={submitting || deleting || testing}
+                  onClick={() => testPages(fields)}
+                >
+                  {testing ? "Testing..." : "Test Pages"}
+                </WButton>
+              </div>
+              <div style={{ display: "flex", gap: 1 }}>
+                <WButton
+                  disabled={submitting || deleting || selectedTemplate === ""}
+                  onClick={() => {
+                    onDeleteTemplate(Number(selectedTemplate));
+                    setSelectedTemplate("");
+                  }}
+                >
+                  Delete Selected Template
+                </WButton>
+                <WButton
+                  disabled={submitting || deleting || !name.trim()}
+                  onClick={() => {
+                    onSaveTemplate();
+                    setSelectedTemplate(String(templates.length));
+                  }}
+                >
+                  Save as Template
+                </WButton>
+              </div>
             </div>
           }
         />

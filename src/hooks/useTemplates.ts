@@ -12,7 +12,12 @@ const KEY = "templates";
 const load = (): TaskFields[] => {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    return Array.isArray(value) ? (value as TaskFields[]) : [];
+    return Array.isArray(value)
+      ? (value as TaskFields[]).map((template) => ({
+          ...template,
+          skipPage1: template.skipPage1 ?? "yes",
+        }))
+      : [];
   } catch {
     return [];
   }
