@@ -1,10 +1,13 @@
 import type { CSSProperties } from "react";
+import { useNavigate } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile";
 import type { Snapshot } from "../types";
+import { formatDate } from "../utils/formatDate";
 import { Separator } from "./Separator";
 import { tabStyle, WButton } from "./WButton";
 
 interface TaskSnapshotListProps {
+  taskId?: string;
   snapshots: Snapshot[];
 }
 
@@ -15,17 +18,12 @@ const rowStyle: CSSProperties = {
   paddingLeft: 16,
 };
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
-const formatDate = (value: string) => {
-  const date = new Date(value);
-  const day = `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()}`;
-  const time = `${pad(date.getHours() % 12 || 12)}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
-  return `${day} ${time} ${date.getHours() < 12 ? "AM" : "PM"}`;
-};
-
-export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
+export const TaskSnapshotList = ({
+  taskId,
+  snapshots,
+}: TaskSnapshotListProps) => {
   const { ref, isMobile } = useIsMobile<HTMLDivElement>();
+  const navigate = useNavigate();
 
   const detailsStyle: CSSProperties = {
     flex: "1 1 0",
@@ -81,7 +79,6 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
               paddingLeft: 0,
               display: "flex",
               flexDirection: "column",
-              gap: 1,
             }}
           >
             {snapshots.map((snapshot, index) => (
@@ -108,7 +105,17 @@ export const TaskSnapshotList = ({ snapshots }: TaskSnapshotListProps) => {
                       vertical
                       style={{ marginTop: 16, marginBottom: 16 }}
                     />
-                    <WButton wStyle={tabStyle}>Details</WButton>
+                    <WButton
+                      wStyle={tabStyle}
+                      disabled={taskId === undefined}
+                      onClick={() =>
+                        navigate(
+                          `/tasks/${encodeURIComponent(taskId ?? "")}/snapshots/${index + 1}`,
+                        )
+                      }
+                    >
+                      Details
+                    </WButton>
                     <Separator
                       vertical
                       style={{ marginTop: 16, marginBottom: 16 }}

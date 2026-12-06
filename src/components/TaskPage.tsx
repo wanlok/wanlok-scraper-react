@@ -120,6 +120,7 @@ export const TaskPage = () => {
             }}
           >
             <TaskSnapshotList
+              taskId={task?.id}
               snapshots={task ? (task.snapshots ?? []) : draftSnapshots}
             />
             {runError && <WError error={runError} />}

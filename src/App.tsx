@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { SnapshotPage } from "./components/SnapshotPage";
 import { TaskListPage } from "./components/TaskListPage";
 import { TaskPage } from "./components/TaskPage";
 
@@ -11,6 +12,10 @@ export const App = () => {
           <Route path="/" element={<TaskListPage />} />
           <Route path="/tasks/new" element={<TaskPage />} />
           <Route path="/tasks/:id" element={<TaskPage />} />
+          <Route
+            path="/tasks/:id/snapshots/:position"
+            element={<SnapshotPage />}
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
