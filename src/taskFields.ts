@@ -1,4 +1,5 @@
 import type { DataSelector, Task, TaskFields, TaskInput } from "./types";
+import { parseObject } from "./utils/parseObject";
 
 export const stringifySelector = (
   selector?: DataSelector | Record<string, string>,
@@ -20,24 +21,6 @@ export const fieldsFromTask = (task?: Task): TaskFields => {
     dataSelector: stringifySelector(task?.data_selector),
     scheduled: task === undefined || task.scheduled === false ? "no" : "yes",
   };
-};
-
-export const parseObject = (
-  text: string,
-  label: string,
-): Record<string, unknown> => {
-  let value: unknown;
-  try {
-    value = JSON.parse(text);
-  } catch (e) {
-    throw new Error(
-      `${label} is not valid JSON: ${e instanceof Error ? e.message : e}`,
-    );
-  }
-  if (typeof value !== "object" || value === null || Array.isArray(value)) {
-    throw new Error(`${label} must be a JSON object`);
-  }
-  return value as Record<string, unknown>;
 };
 
 export const parsePageSelector = (

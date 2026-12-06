@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useTestPages } from "../hooks/useTestPages";
-import { parseObject, stringifySelector, toTaskInput } from "../taskFields";
+import { stringifySelector, toTaskInput } from "../taskFields";
 import type {
   DataSelector,
   Task,
@@ -8,6 +8,7 @@ import type {
   TaskInput,
   YesNo,
 } from "../types";
+import { parseObject } from "../utils/parseObject";
 import { SelectInput } from "./SelectInput";
 import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
@@ -283,7 +284,7 @@ export const TaskForm = ({
                 disabled={submitting || deleting || testing}
                 onClick={() => testPages(fields)}
               >
-                {testing ? "Testing..." : "Test Pages"}
+                {testing ? "Testing..." : "Test Page Selector"}
               </WButton>
               <WButton
                 disabled={submitting || deleting || selectedTemplate === ""}

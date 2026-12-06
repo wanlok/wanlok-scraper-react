@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { fieldsFromTask, toTaskInput } from "../taskFields";
 import type { Snapshot, Task, TaskFields, TaskInput } from "../types";
+import { errorMessage } from "../utils/errorMessage";
 
 interface UseTask {
   task: Task | null;
@@ -27,11 +28,6 @@ interface UseTask {
   running: boolean;
   runError: string | null;
 }
-
-export const errorMessage = async(response: Response): Promise<string> => {
-  const body = await response.json().catch(() => null);
-  return body?.error ?? `HTTP ${response.status}`;
-};
 
 // With an id, loads that task (GET /api/tasks/{id}, ignoring its snapshots) so it can be edited.
 // Without one, there is nothing to load and `save` adds a new task.
