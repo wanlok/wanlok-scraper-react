@@ -40,10 +40,10 @@ export const TaskSnapshotList = ({
   };
 
   const actionsStyle: CSSProperties = {
-    flex: isMobile ? "0 1 auto" : "0 0 303px",
+    flex: isMobile ? "0 1 auto" : "0 0 202px",
     minWidth: 0,
     display: "flex",
-    flexWrap: "wrap",
+    flexDirection: isMobile ? "column" : "row",
   };
 
   return (
@@ -101,31 +101,31 @@ export const TaskSnapshotList = ({
                     </span>
                   </div>
                   <div style={actionsStyle}>
-                    <Separator
-                      vertical
-                      style={{ marginTop: 16, marginBottom: 16 }}
-                    />
-                    <WButton
-                      wStyle={tabStyle}
-                      disabled={taskId === undefined}
-                      onClick={() =>
-                        navigate(
-                          `/tasks/${encodeURIComponent(taskId ?? "")}/snapshots/${index + 1}`,
-                        )
-                      }
-                    >
-                      Details
-                    </WButton>
-                    <Separator
-                      vertical
-                      style={{ marginTop: 16, marginBottom: 16 }}
-                    />
-                    <WButton wStyle={tabStyle}>Test A</WButton>
-                    <Separator
-                      vertical
-                      style={{ marginTop: 16, marginBottom: 16 }}
-                    />
-                    <WButton wStyle={tabStyle}>Test B</WButton>
+                    <div style={{ display: "flex" }}>
+                      <Separator
+                        vertical
+                        style={{ marginTop: 16, marginBottom: 16 }}
+                      />
+                      <WButton
+                        wStyle={tabStyle}
+                        disabled={taskId === undefined}
+                        onClick={() =>
+                          navigate(
+                            `/tasks/${encodeURIComponent(taskId ?? "")}/snapshots/${index + 1}`,
+                          )
+                        }
+                      >
+                        Details
+                      </WButton>
+                    </div>
+                    {isMobile && <Separator style={{ marginRight: 16 }} />}
+                    <div style={{ display: "flex" }}>
+                      <Separator
+                        vertical
+                        style={{ marginTop: 16, marginBottom: 16 }}
+                      />
+                      <WButton wStyle={tabStyle}>Test</WButton>
+                    </div>
                   </div>
                 </div>
               </li>
