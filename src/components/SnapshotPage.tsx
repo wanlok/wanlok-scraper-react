@@ -16,7 +16,8 @@ export const SnapshotPage = () => {
     return <WError error={error} />;
   }
 
-  const snapshot = task?.snapshots?.[Number(position) - 1];
+  const snapshots = task?.snapshots ?? [];
+  const snapshot = snapshots[snapshots.length - Number(position)];
 
   return (
     <div

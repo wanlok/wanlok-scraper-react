@@ -111,7 +111,7 @@ export const TaskSnapshotList = ({
                         disabled={taskId === undefined}
                         onClick={() =>
                           navigate(
-                            `/tasks/${encodeURIComponent(taskId ?? "")}/snapshots/${index + 1}`,
+                            `/tasks/${encodeURIComponent(taskId ?? "")}/snapshots/${snapshots.length - index}`,
                           )
                         }
                       >
