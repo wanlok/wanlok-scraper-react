@@ -54,6 +54,7 @@ export const tabStyle: WStyle = {
 export const selectedTabStyle: WStyle = {
   regular: {
     ...tabStyle.regular,
+    fontWeight: "bold",
   },
   hover: tabStyle.hover,
 };
