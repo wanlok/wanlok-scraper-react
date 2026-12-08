@@ -1,4 +1,5 @@
 import { useState, type ButtonHTMLAttributes, type CSSProperties } from "react";
+import spinner from "../assets/spinner.svg";
 import { colours } from "../colours";
 import type { WStyle } from "../types";
 
@@ -60,33 +61,52 @@ export const selectedTabStyle: WStyle = {
 };
 
 interface WButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  loading?: boolean;
   wStyle?: WStyle;
 }
 
 export const WButton = ({
   type = "button",
+  loading = false,
+  disabled = false,
   wStyle = defaultStyle,
   style,
+  children,
   ...props
 }: WButtonProps) => {
   const [hovered, setHovered] = useState(false);
   const resetHover = Object.fromEntries(
     Object.keys(wStyle?.hover ?? {}).map((key) => [key, "unset"]),
   ) as CSSProperties;
+  const inactive = disabled || loading;
 
   return (
     <button
       type={type}
+      disabled={inactive}
+      aria-busy={loading}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         ...resetHover,
         ...wStyle?.regular,
-        ...(hovered && !props.disabled ? wStyle?.hover : undefined),
-        ...(props.disabled ? wStyle?.disabled : undefined),
+        ...(hovered && !inactive ? wStyle?.hover : undefined),
+        ...(disabled ? wStyle?.disabled : undefined),
+        position: "relative",
         ...style,
       }}
       {...props}
-    />
+    >
+      <span style={{ opacity: loading ? 0 : undefined }}>{children}</span>
+      {loading && (
+        <img
+          src={spinner}
+          alt=""
+          width={20}
+          height={20}
+          style={{ position: "absolute", inset: 0, margin: "auto" }}
+        />
+      )}
+    </button>
   );
 };

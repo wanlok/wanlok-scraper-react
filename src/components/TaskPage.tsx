@@ -127,7 +127,7 @@ export const TaskPage = () => {
             <WRow
               style={bottomBarStyle}
               left={
-                <WButton onClick={handleRun} disabled={running}>
+                <WButton loading={running} onClick={handleRun}>
                   Run
                 </WButton>
               }

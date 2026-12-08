@@ -245,13 +245,18 @@ export const TaskForm = ({
                 </>
               )}
 
-              <WButton type="submit" disabled={submitting || deleting}>
-                {submitting ? "Saving..." : "Save"}
+              <WButton
+                type="submit"
+                loading={submitting}
+                disabled={deleting}
+              >
+                Save
               </WButton>
 
               {onDelete && (
                 <WButton
-                  disabled={submitting || deleting}
+                  loading={deleting}
+                  disabled={submitting}
                   onClick={() => {
                     if (
                       window.confirm(
@@ -262,7 +267,7 @@ export const TaskForm = ({
                     }
                   }}
                 >
-                  {deleting ? "Deleting..." : "Delete"}
+                  Delete
                 </WButton>
               )}
 
@@ -281,10 +286,11 @@ export const TaskForm = ({
           right={
             <>
               <WButton
-                disabled={submitting || deleting || testing}
+                loading={testing}
+                disabled={submitting || deleting}
                 onClick={() => testPages(fields)}
               >
-                {testing ? "Testing..." : "Test Page Selector"}
+                Test Page Selector
               </WButton>
               <WButton
                 disabled={submitting || deleting || selectedTemplate === ""}
