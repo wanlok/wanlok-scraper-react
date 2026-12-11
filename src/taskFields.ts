@@ -1,9 +1,7 @@
 import type { DataSelector, Task, TaskFields, TaskInput } from "./types";
 import { parseObject } from "./utils/parseObject";
 
-export const stringifySelector = (
-  selector?: DataSelector | Record<string, string>,
-): string => {
+export const stringifySelector = (selector?: DataSelector): string => {
   if (selector === undefined) {
     return "";
   }
@@ -16,21 +14,11 @@ export const fieldsFromTask = (task?: Task): TaskFields => {
   return {
     name: task?.name ?? "",
     url: task?.url ?? "",
-    pageSelector: stringifySelector(task?.page_selector),
+    pageSelector: task?.page_selector ?? "",
     skipPage1: task?.skip_page_1 === false ? "no" : "yes",
     dataSelector: stringifySelector(task?.data_selector),
     scheduled: task === undefined || task.scheduled === false ? "no" : "yes",
   };
-};
-
-export const parsePageSelector = (
-  text: string,
-): Record<string, string> | undefined => {
-  const trimmed = text.trim();
-  if (!trimmed) {
-    return undefined;
-  }
-  return parseObject(trimmed, "Page selector") as Record<string, string>;
 };
 
 const parseDataSelector = (text: string): DataSelector => {
@@ -41,7 +29,7 @@ const parseDataSelector = (text: string): DataSelector => {
   return trimmed;
 };
 
-// Throws an Error with a message for the user if a selector is not valid JSON.
+// Throws an Error with a message for the user if the data selector is not valid JSON.
 export const toTaskInput = (fields: TaskFields): TaskInput => {
   const input: TaskInput = {
     name: fields.name.trim(),
@@ -49,7 +37,7 @@ export const toTaskInput = (fields: TaskFields): TaskInput => {
     data_selector: parseDataSelector(fields.dataSelector),
     scheduled: fields.scheduled === "yes",
   };
-  const pageSelector = parsePageSelector(fields.pageSelector);
+  const pageSelector = fields.pageSelector.trim();
   if (pageSelector) {
     input.page_selector = pageSelector;
   }

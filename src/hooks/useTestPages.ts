@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { parsePageSelector } from "../taskFields";
 import type { TaskFields } from "../types";
 import { errorMessage } from "../utils/errorMessage";
 
@@ -14,7 +13,7 @@ export const useTestPages = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           url: url.trim(),
-          page_selector: parsePageSelector(pageSelector),
+          page_selector: pageSelector.trim() || undefined,
           skip_page_1: skipPage1 === "yes",
         }),
       });

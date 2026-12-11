@@ -81,9 +81,8 @@ export const TaskForm = ({
       onFieldsChange({
         name: typeof value.name === "string" ? value.name : "",
         url: typeof value.url === "string" ? value.url : "",
-        pageSelector: stringifySelector(
-          value.page_selector as Record<string, string>,
-        ),
+        pageSelector:
+          typeof value.page_selector === "string" ? value.page_selector : "",
         skipPage1: value.skip_page_1 === false ? "no" : "yes",
         dataSelector: stringifySelector(value.data_selector as DataSelector),
         scheduled: value.scheduled === false ? "no" : "yes",
@@ -167,17 +166,14 @@ export const TaskForm = ({
             />
           </WField>
 
-          <WField
-            label="Page selector (optional, JSON)"
-            htmlFor="task-page-selector"
-          >
+          <WField label="Page selector (optional)" htmlFor="task-page-selector">
             <TextInput
               id="task-page-selector"
-              rows={4}
+              rows={1}
               cols={60}
               value={pageSelector}
               onChange={(e) => setPageSelector(e.target.value)}
-              placeholder={'{ ".pagination a": "page" }'}
+              placeholder=".pagination a"
               spellCheck={false}
             />
           </WField>

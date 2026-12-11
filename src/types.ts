@@ -15,7 +15,7 @@ export type DataSelector = string | Record<string, Record<string, string>>;
 export interface TaskInput {
   name: string;
   url: string;
-  page_selector?: Record<string, string>;
+  page_selector?: string;
   skip_page_1?: boolean;
   data_selector: DataSelector;
   scheduled: boolean;
