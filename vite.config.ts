@@ -16,7 +16,19 @@ export default defineConfig(({ mode }) => {
       // Listen on all network interfaces, so other computers on the same network can open the dev server.
       host: true,
       proxy: {
-        "/api": { target: `http://${ipAddress}:${port}`, changeOrigin: true },
+        "/api": {
+          target: `http://${ipAddress}:${port}`,
+          changeOrigin: true,
+          // When the phone can't be reached, answer 503 so the page can tell that apart from an error of the server.
+          configure: (proxy) => {
+            proxy.on("error", (_error, _request, response) => {
+              if ("writeHead" in response && !response.headersSent) {
+                response.writeHead(503, { "Content-Type": "application/json" });
+                response.end(JSON.stringify({ error: "Server offline" }));
+              }
+            });
+          },
+        },
       },
     },
   };

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { colours } from "../colours";
+import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTask } from "../hooks/useTask";
 import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
+import { useOfflineMode } from "../utils/offlineMode";
 import { Separator } from "./Separator";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
@@ -20,8 +22,13 @@ export const TaskPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const isNew = id === undefined;
-  const defaultTab: Tab = isNew ? "definition" : "snapshots";
+  const { localTasks, save: saveLocal, remove: removeLocal } = useLocalTasks();
+  const localTask = localTasks.find((item) => {
+    return item.id === id;
+  });
+  const offline = useOfflineMode();
+  const defaultTab: Tab =
+    id === undefined || localTask ? "definition" : "snapshots";
   const tabParam = searchParams.get("tab");
   const tab: Tab =
     tabParam === "definition" || tabParam === "snapshots"
@@ -46,7 +53,7 @@ export const TaskPage = () => {
     run,
     running,
     runError,
-  } = useTask(id);
+  } = useTask(localTask ? undefined : id, localTask?.fields);
 
   const [draftSnapshots, setDraftSnapshots] = useState<Snapshot[]>([]);
   const {
@@ -63,12 +70,25 @@ export const TaskPage = () => {
   };
 
   const handleSubmit = async (input: TaskInput) => {
+    if (offline && !task) {
+      saveLocal(fields, localTask?.id);
+      navigate("/");
+      return;
+    }
     if (await save(input)) {
+      if (localTask) {
+        removeLocal(localTask.id);
+      }
       navigate("/");
     }
   };
 
   const handleDelete = async () => {
+    if (localTask) {
+      removeLocal(localTask.id);
+      navigate("/");
+      return;
+    }
     if (await remove()) {
       navigate("/");
     }
@@ -105,6 +125,11 @@ export const TaskPage = () => {
         />
         <Separator />
       </div>
+      {offline && (
+        <p style={{ paddingLeft: 16, paddingRight: 16 }}>
+          Server offline. Tasks are saved in this browser.
+        </p>
+      )}
       <WTabPanel
         id="task"
         value={tab}
@@ -127,7 +152,11 @@ export const TaskPage = () => {
             <WRow
               style={bottomBarStyle}
               left={
-                <WButton loading={running} onClick={handleRun}>
+                <WButton
+                  loading={running}
+                  disabled={offline}
+                  onClick={handleRun}
+                >
                   Run
                 </WButton>
               }
@@ -141,7 +170,7 @@ export const TaskPage = () => {
             onSubmit={handleSubmit}
             submitting={saving}
             error={saveError ?? removeError}
-            onDelete={task ? handleDelete : undefined}
+            onDelete={task || localTask ? handleDelete : undefined}
             deleting={removing}
             templates={templates}
             onSaveTemplate={() => addTemplate(fields)}

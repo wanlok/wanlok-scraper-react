@@ -1,49 +1,89 @@
 import { Link } from "react-router-dom";
+import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
-import type { Task } from "../types";
+import { useOfflineMode } from "../utils/offlineMode";
+import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
 
-interface TaskListProps {
-  tasks: Task[];
+interface TaskRow {
+  id: string;
+  name: string;
+  url: string;
+  local: boolean;
 }
 
-const TaskList = ({ tasks }: TaskListProps) => {
-  if (tasks.length === 0) {
-    return <p>No tasks yet.</p>;
+interface TaskListProps {
+  rows: TaskRow[];
+}
+
+const TaskList = ({ rows }: TaskListProps) => {
+  if (rows.length === 0) {
+    return null;
   }
 
   return (
     <ul>
-      {tasks.map((task) => (
-        <li key={task.id}>
-          <Link to={`/tasks/${task.id}`}>
-            <strong>{task.name}</strong>
-            <div>{task.url}</div>
-          </Link>
-        </li>
-      ))}
+      {rows.map((row) => {
+        return (
+          <li key={row.id}>
+            <Link to={`/tasks/${row.id}`}>
+              <strong>{row.name}</strong>
+              {row.local && <small> Local</small>}
+              <div>{row.url}</div>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 };
 
 export const TaskListPage = () => {
-  const { tasks, loading, error } = useTasks();
+  const { localTasks } = useLocalTasks();
+  const { tasks, loading, error, reload } = useTasks();
+  const offline = useOfflineMode();
 
-  if (loading) {
-    return <WLoading />;
-  }
-
-  if (error) {
-    return <WError error={error} />;
-  }
+  const rows: TaskRow[] = [
+    ...localTasks.map((localTask) => {
+      return {
+        id: localTask.id,
+        name: localTask.fields.name || "Untitled task",
+        url: localTask.fields.url,
+        local: true,
+      };
+    }),
+    ...tasks.map((task) => {
+      return { id: task.id, name: task.name, url: task.url, local: false };
+    }),
+  ];
 
   return (
     <>
-      <p>
-        <Link to="/tasks/new">Add task</Link>
-      </p>
-      <TaskList tasks={tasks} />
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <p>
+          <Link to="/tasks/new">Add task</Link>
+        </p>
+        <WButton
+          loading={loading}
+          onClick={() => {
+            reload();
+          }}
+        >
+          Connect
+        </WButton>
+      </div>
+      {loading && <WLoading />}
+      {offline && <p>Server offline, showing locally saved tasks only</p>}
+      {!offline && error && <WError error={error} />}
+      {!loading && !error && rows.length === 0 && <p>No tasks yet.</p>}
+      <TaskList rows={rows} />
     </>
   );
 };

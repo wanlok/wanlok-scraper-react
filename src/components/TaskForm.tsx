@@ -8,6 +8,7 @@ import type {
   TaskInput,
   YesNo,
 } from "../types";
+import { useOfflineMode } from "../utils/offlineMode";
 import { parseObject } from "../utils/parseObject";
 import { SelectInput } from "./SelectInput";
 import { TextInput } from "./TextInput";
@@ -69,6 +70,7 @@ export const TaskForm = ({
   const [selectedTemplate, setSelectedTemplate] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
   const { testPages, testing } = useTestPages();
+  const offline = useOfflineMode();
 
   const handleImport = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -256,7 +258,9 @@ export const TaskForm = ({
                   onClick={() => {
                     if (
                       window.confirm(
-                        `Delete "${task?.name}" and its snapshots?`,
+                        task
+                          ? `Delete "${task.name}" and its snapshots?`
+                          : `Delete "${name || "Untitled task"}"?`,
                       )
                     ) {
                       onDelete();
@@ -283,7 +287,7 @@ export const TaskForm = ({
             <>
               <WButton
                 loading={testing}
-                disabled={submitting || deleting}
+                disabled={submitting || deleting || offline}
                 onClick={() => testPages(fields)}
               >
                 Test Page Selector

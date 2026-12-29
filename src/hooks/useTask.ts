@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fieldsFromTask, toTaskInput } from "../taskFields";
 import type { Snapshot, Task, TaskFields, TaskInput } from "../types";
-import { errorMessage } from "../utils/errorMessage";
+import { api } from "../utils/api";
 
 interface UseTask {
   task: Task | null;
@@ -31,9 +31,11 @@ interface UseTask {
 
 // With an id, loads that task (GET /api/tasks/{id}, ignoring its snapshots) so it can be edited.
 // Without one, there is nothing to load and `save` adds a new task.
-export const useTask = (id?: string): UseTask => {
+export const useTask = (id?: string, initialFields?: TaskFields): UseTask => {
   const [task, setTask] = useState<Task | null>(null);
-  const [fields, setFields] = useState<TaskFields>(fieldsFromTask());
+  const [fields, setFields] = useState<TaskFields>(
+    initialFields ?? fieldsFromTask(),
+  );
   const [loading, setLoading] = useState(id !== undefined);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -49,10 +51,7 @@ export const useTask = (id?: string): UseTask => {
       return;
     }
     try {
-      const response = await fetch(`/api/tasks/${encodeURIComponent(id)}`);
-      if (response.ok) {
-        setTask((await response.json()) as Task);
-      }
+      setTask(await api.get<Task>(`/api/tasks/${encodeURIComponent(id)}`));
     } catch {
       // Try again on the next tick.
     }
@@ -74,26 +73,20 @@ export const useTask = (id?: string): UseTask => {
     setLoading(true);
     setError(null);
 
-    fetch(`/api/tasks/${encodeURIComponent(id)}`, { signal: controller.signal })
-      .then(async (response) => {
-        if (response.status === 404) {
-          throw new Error("Task not found");
-        }
-        if (!response.ok) {
-          throw new Error(await errorMessage(response));
-        }
-        return response.json() as Promise<Task>;
+    api
+      .get<Task>(`/api/tasks/${encodeURIComponent(id)}`, {
+        signal: controller.signal,
       })
       .then((data) => {
         setTask(data);
         setFields(fieldsFromTask(data));
         setLoading(false);
       })
-      .catch((e: Error) => {
+      .catch((e: Error & { status?: number }) => {
         if (e.name === "AbortError") {
           return;
         }
-        setError(e.message);
+        setError(e.status === 404 ? "Task not found" : e.message);
         setLoading(false);
       });
 
@@ -104,15 +97,10 @@ export const useTask = (id?: string): UseTask => {
     setSaving(true);
     setSaveError(null);
     try {
-      const response = await fetch(id === undefined ? "/api/tasks" : `/api/tasks/${encodeURIComponent(id)}`, {
-        method: id === undefined ? "POST" : "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(input),
-      });
-      if (!response.ok) {
-        throw new Error(await errorMessage(response));
+      if (id === undefined) {
+        return await api.post<Task>("/api/tasks", input);
       }
-      return (await response.json()) as Task;
+      return await api.put<Task>(`/api/tasks/${encodeURIComponent(id)}`, input);
     } catch (e) {
       setSaveError(e instanceof Error ? e.message : String(e));
       return null;
@@ -128,10 +116,7 @@ export const useTask = (id?: string): UseTask => {
     setRemoving(true);
     setRemoveError(null);
     try {
-      const response = await fetch(`/api/tasks/${encodeURIComponent(id)}`, { method: "DELETE" });
-      if (!response.ok) {
-        throw new Error(await errorMessage(response));
-      }
+      await api.delete(`/api/tasks/${encodeURIComponent(id)}`);
       return true;
     } catch (e) {
       setRemoveError(e instanceof Error ? e.message : String(e));
@@ -149,15 +134,7 @@ export const useTask = (id?: string): UseTask => {
       if (task !== null) {
         body.id = task.id;
       }
-      const response = await fetch("/api/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (!response.ok) {
-        throw new Error(await errorMessage(response));
-      }
-      return (await response.json()) as Snapshot;
+      return await api.post<Snapshot>("/api/run", body);
     } catch (e) {
       setRunError(e instanceof Error ? e.message : String(e));
       return null;
