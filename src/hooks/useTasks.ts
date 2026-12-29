@@ -3,6 +3,8 @@ import type { Task } from "../types";
 import { api } from "../utils/api";
 import { isOffline, setOffline } from "../utils/offlineMode";
 
+const TIMEOUT = 5000;
+
 interface UseTasks {
   tasks: Task[];
   loading: boolean;
@@ -20,7 +22,9 @@ export const useTasks = (): UseTasks => {
     setLoading(true);
     setError(null);
     try {
-      setTasks(await api.get<Task[]>("/api/tasks", { signal }));
+      setTasks(
+        await api.get<Task[]>("/api/tasks", { signal, timeout: TIMEOUT }),
+      );
       setOffline(false);
       setLoading(false);
       return true;

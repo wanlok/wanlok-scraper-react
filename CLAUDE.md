@@ -24,3 +24,4 @@ A React + Vite web page for the scraper app. In dev, `/api` is proxied to the ph
 - `api` turns the flag on when a request can't connect or the dev proxy answers `503`. A successful task list load turns it off. The Connect button on the list page runs that load (`reload` in `useTasks`), and while the flag is on the list page does not fetch by itself.
 - While offline, Save keeps the task in `localStorage` under the key `tasks` (`useLocalTasks`), with a random UUID like the phone's. The list shows these tasks first, with a `Local` label. Saving a local task while online sends it to the server and removes the local copy.
 - While offline, Run and Test Page Selector are disabled, because they need the server.
+- `api` can give up on a request after a `timeout` (milliseconds), which counts as offline. Only the task list load sets one, 5 seconds. Every other request waits as long as the server takes, because Run and Test Page Selector can take a long time.

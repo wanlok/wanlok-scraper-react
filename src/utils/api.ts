@@ -2,7 +2,19 @@ import { setOffline } from "./offlineMode";
 
 interface ApiOptions {
   signal?: AbortSignal;
+  // Milliseconds before the request counts as offline. Leave it out to wait as long as the server takes.
+  timeout?: number;
 }
+
+const signalFor = (options?: ApiOptions): AbortSignal | undefined => {
+  const signals = [
+    options?.signal,
+    options?.timeout ? AbortSignal.timeout(options.timeout) : undefined,
+  ].filter((signal): signal is AbortSignal => {
+    return signal !== undefined;
+  });
+  return signals.length > 0 ? AbortSignal.any(signals) : undefined;
+};
 
 const httpError = (status: number, message: string): Error => {
   return Object.assign(new Error(message), { status });
@@ -21,9 +33,10 @@ const request = async <T>(
       headers:
         body === undefined ? undefined : { "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body),
-      signal: options?.signal,
+      signal: signalFor(options),
     });
   } catch (e) {
+    // A timeout rejects with TimeoutError, so only an abort by the caller is passed on.
     if (e instanceof Error && e.name === "AbortError") {
       throw e;
     }
