@@ -10,6 +10,7 @@ import { BottomBar } from "./BottomBar";
 import { Separator } from "./Separator";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
+import { TopBar } from "./TopBar";
 import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
@@ -122,6 +123,16 @@ export const TaskPage = () => {
           backgroundColor: colours.white,
         }}
       >
+        <TopBar
+          asNavigationBar
+          links={[
+            { to: "/", label: "Tasks" },
+            {
+              to: id ? `/tasks/${id}` : "/tasks/new",
+              label: task?.name || fields.name || "New task",
+            },
+          ]}
+        />
         <WTabList
           id="task"
           tabs={tabs}

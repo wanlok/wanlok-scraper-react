@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom";
-import { colours } from "../colours";
 import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
 import { useOfflineMode } from "../utils/offlineMode";
 import { BottomBar } from "./BottomBar";
+import { TopBar } from "./TopBar";
 import { WButton } from "./WButton";
+import { WLink } from "./WLink";
 import { WLoading } from "./WLoading";
 
 interface TaskRow {
@@ -28,11 +28,11 @@ const TaskList = ({ rows }: TaskListProps) => {
       {rows.map((row) => {
         return (
           <li key={row.id}>
-            <Link to={`/tasks/${row.id}`}>
+            <WLink to={`/tasks/${row.id}`}>
               <strong>{row.name}</strong>
               {row.local && <small> Local</small>}
               <div>{row.url}</div>
-            </Link>
+            </WLink>
           </li>
         );
       })}
@@ -70,16 +70,7 @@ export const TaskListPage = () => {
     <div
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
     >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          backgroundColor: colours.grey,
-        }}
-      >
-        <Link to="/tasks/new">Add task</Link>
-      </div>
+      <TopBar links={[{ to: "/tasks/new", label: "Add task" }]} />
       {loading && <WLoading />}
       {!loading && (offline || !error) && rows.length === 0 && (
         <p>No tasks yet.</p>
