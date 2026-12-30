@@ -10,12 +10,12 @@ import type {
 } from "../types";
 import { useOfflineMode } from "../utils/offlineMode";
 import { parseObject } from "../utils/parseObject";
+import { BottomBar } from "./BottomBar";
 import { SelectInput } from "./SelectInput";
 import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
 import { WField } from "./WField";
 import { WRadioGroup } from "./WRadioGroup";
-import { bottomBarStyle, WRow } from "./WRow";
 
 const yesNoOptions: { value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
@@ -109,6 +109,14 @@ export const TaskForm = ({
     setInputError(null);
     await onSubmit(input);
   };
+
+  const failure = inputError ?? error;
+  let message: string | undefined;
+  if (failure) {
+    message = `Error: ${failure}`;
+  } else if (offline) {
+    message = "Server offline. Tasks are saved in this browser.";
+  }
 
   return (
     <form
@@ -217,12 +225,9 @@ export const TaskForm = ({
           </WField>
         </div>
 
-        {(inputError ?? error) && (
-          <p role="alert">Error: {inputError ?? error}</p>
-        )}
-
-        <WRow
-          style={bottomBarStyle}
+        <BottomBar
+          role={failure ? "alert" : "status"}
+          message={message}
           left={
             <>
               {!task && (
@@ -243,11 +248,7 @@ export const TaskForm = ({
                 </>
               )}
 
-              <WButton
-                type="submit"
-                loading={submitting}
-                disabled={deleting}
-              >
+              <WButton type="submit" loading={submitting} disabled={deleting}>
                 Save
               </WButton>
 

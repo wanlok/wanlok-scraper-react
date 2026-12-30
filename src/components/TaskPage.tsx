@@ -6,13 +6,13 @@ import { useTask } from "../hooks/useTask";
 import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
 import { useOfflineMode } from "../utils/offlineMode";
+import { BottomBar } from "./BottomBar";
 import { Separator } from "./Separator";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
 import { WButton } from "./WButton";
 import { WError } from "./WError";
 import { WLoading } from "./WLoading";
-import { bottomBarStyle, WRow } from "./WRow";
 import { WTabList } from "./WTabList";
 import { WTabPanel } from "./WTabPanel";
 
@@ -102,6 +102,13 @@ export const TaskPage = () => {
     return <WError error={error} />;
   }
 
+  let runMessage: string | undefined;
+  if (runError) {
+    runMessage = `Error: ${runError}`;
+  } else if (offline) {
+    runMessage = "Server offline. Run needs the server.";
+  }
+
   return (
     <div
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
@@ -125,11 +132,6 @@ export const TaskPage = () => {
         />
         <Separator />
       </div>
-      {offline && (
-        <p style={{ paddingLeft: 16, paddingRight: 16 }}>
-          Server offline. Tasks are saved in this browser.
-        </p>
-      )}
       <WTabPanel
         id="task"
         value={tab}
@@ -148,9 +150,9 @@ export const TaskPage = () => {
               taskId={task?.id}
               snapshots={task ? (task.snapshots ?? []) : draftSnapshots}
             />
-            {runError && <WError error={runError} />}
-            <WRow
-              style={bottomBarStyle}
+            <BottomBar
+              role={runError ? "alert" : "status"}
+              message={runMessage}
               left={
                 <WButton
                   loading={running}

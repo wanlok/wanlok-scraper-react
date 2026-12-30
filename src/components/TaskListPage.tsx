@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { colours } from "../colours";
 import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
 import { useOfflineMode } from "../utils/offlineMode";
@@ -65,11 +66,10 @@ export const TaskListPage = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
+          backgroundColor: colours.grey,
         }}
       >
-        <p>
-          <Link to="/tasks/new">Add task</Link>
-        </p>
+        <Link to="/tasks/new">Add task</Link>
         <WButton
           loading={loading}
           onClick={() => {

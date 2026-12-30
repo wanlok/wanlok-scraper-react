@@ -11,6 +11,7 @@ export const Separator = ({ vertical = false, style }: SeparatorProps) => {
     <span
       aria-hidden="true"
       style={{
+        display: "block",
         ...(vertical ? { width: 1 } : { height: 1 }),
         backgroundColor: colours.grey,
         ...style,
