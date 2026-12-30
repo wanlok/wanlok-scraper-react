@@ -70,7 +70,7 @@ export const TaskListPage = () => {
     <div
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
     >
-      <TopBar links={[{ to: "/tasks/new", label: "Add task" }]} />
+      <TopBar rightLinks={[{ to: "/tasks/new", label: "Add task" }]} />
       {loading && <WLoading />}
       {!loading && (offline || !error) && rows.length === 0 && (
         <p>No tasks yet.</p>

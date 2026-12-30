@@ -125,7 +125,7 @@ export const TaskPage = () => {
       >
         <TopBar
           asNavigationBar
-          links={[
+          leftLinks={[
             { to: "/", label: "Tasks" },
             {
               to: id ? `/tasks/${id}` : "/tasks/new",
