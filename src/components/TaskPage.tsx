@@ -129,7 +129,7 @@ export const TaskPage = () => {
             { to: "/", label: "Tasks" },
             {
               to: id ? `/tasks/${id}` : "/tasks/new",
-              label: task?.name || fields.name || "New task",
+              label: task?.name || fields.name || "New Task",
             },
           ]}
         />

@@ -8,17 +8,19 @@ interface TopBarLink {
 }
 
 interface TopBarProps {
+  leftText?: string;
   leftLinks?: TopBarLink[];
   rightLinks?: TopBarLink[];
   asNavigationBar?: boolean;
 }
 
 export const TopBar = ({
+  leftText,
   leftLinks,
   rightLinks,
   asNavigationBar = false,
 }: TopBarProps) => {
-  if (!leftLinks && !rightLinks) {
+  if (!leftText && !leftLinks && !rightLinks) {
     return null;
   }
 
@@ -34,6 +36,7 @@ export const TopBar = ({
         }}
       >
         <div style={{ display: "flex", gap: 8 }}>
+          {leftText && <span>{leftText}</span>}
           {leftLinks?.map(({ to, label }, index) => {
             return (
               <Fragment key={to}>
