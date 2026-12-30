@@ -3,8 +3,8 @@ import { colours } from "../colours";
 import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
 import { useOfflineMode } from "../utils/offlineMode";
+import { BottomBar } from "./BottomBar";
 import { WButton } from "./WButton";
-import { WError } from "./WError";
 import { WLoading } from "./WLoading";
 
 interface TaskRow {
@@ -59,8 +59,17 @@ export const TaskListPage = () => {
     }),
   ];
 
+  let message: string | undefined;
+  if (offline) {
+    message = "Server offline, showing locally saved tasks only";
+  } else if (error) {
+    message = `Error: ${error}`;
+  }
+
   return (
-    <>
+    <div
+      style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
+    >
       <div
         style={{
           display: "flex",
@@ -70,20 +79,26 @@ export const TaskListPage = () => {
         }}
       >
         <Link to="/tasks/new">Add task</Link>
-        <WButton
-          loading={loading}
-          onClick={() => {
-            reload();
-          }}
-        >
-          Connect
-        </WButton>
       </div>
       {loading && <WLoading />}
-      {offline && <p>Server offline, showing locally saved tasks only</p>}
-      {!offline && error && <WError error={error} />}
-      {!loading && !error && rows.length === 0 && <p>No tasks yet.</p>}
+      {!loading && (offline || !error) && rows.length === 0 && (
+        <p>No tasks yet.</p>
+      )}
       <TaskList rows={rows} />
-    </>
+      <BottomBar
+        role={!offline && error ? "alert" : "status"}
+        message={message}
+        left={
+          <WButton
+            loading={loading}
+            onClick={() => {
+              reload();
+            }}
+          >
+            Connect
+          </WButton>
+        }
+      />
+    </div>
   );
 };

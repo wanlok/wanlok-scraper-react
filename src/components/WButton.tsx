@@ -91,6 +91,7 @@ export const WButton = ({
         ...resetHover,
         ...wStyle?.regular,
         ...(hovered && !inactive ? wStyle?.hover : undefined),
+        ...(inactive ? { cursor: "default" } : undefined),
         ...(disabled ? wStyle?.disabled : undefined),
         position: "relative",
         ...style,
