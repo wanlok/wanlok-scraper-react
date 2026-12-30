@@ -75,7 +75,7 @@ export const TaskListPage = () => {
       {!loading && (offline || !error) && rows.length === 0 && (
         <p>No tasks yet.</p>
       )}
-      <TaskList rows={rows} />
+      {!loading && <TaskList rows={rows} />}
       <BottomBar
         role={!offline && error ? "alert" : "status"}
         message={message}
