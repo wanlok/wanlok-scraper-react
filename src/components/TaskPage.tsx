@@ -137,9 +137,7 @@ export const TaskPage = () => {
           id="task"
           tabs={tabs}
           value={tab}
-          onChange={(value) =>
-            setSearchParams(value === defaultTab ? {} : { tab: value })
-          }
+          onChange={(value) => setSearchParams({ tab: value })}
         />
         <Separator />
       </div>
