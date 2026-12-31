@@ -1,11 +1,13 @@
+import { useNavigate } from "react-router-dom";
+import { colours } from "../colours";
 import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
 import { useOfflineMode } from "../utils/offlineMode";
 import { BottomBar } from "./BottomBar";
 import { TopBar } from "./TopBar";
 import { WButton } from "./WButton";
-import { WLink } from "./WLink";
 import { WLoading } from "./WLoading";
+import { WTable } from "./WTable";
 
 interface TaskRow {
   id: string;
@@ -19,24 +21,40 @@ interface TaskListProps {
 }
 
 const TaskList = ({ rows }: TaskListProps) => {
-  if (rows.length === 0) {
-    return null;
-  }
+  const navigate = useNavigate();
 
   return (
-    <ul>
-      {rows.map((row) => {
-        return (
-          <li key={row.id}>
-            <WLink to={`/tasks/${row.id}`}>
-              <strong>{row.name}</strong>
-              {row.local && <small> Local</small>}
-              <div>{row.url}</div>
-            </WLink>
-          </li>
-        );
+    <WTable
+      columns={["Name", "URL"]}
+      rows={rows.map((row) => {
+        return {
+          key: row.id,
+          marker: row.local && (
+            <span
+              role="img"
+              aria-label="Saved locally"
+              title="Saved locally"
+              style={{
+                display: "block",
+                width: 16,
+                height: 16,
+                backgroundColor: colours.blue,
+                clipPath: "polygon(0 0, 100% 0, 0 100%)",
+              }}
+            />
+          ),
+          cells: [row.name, row.url],
+          actions: [
+            {
+              label: "Details",
+              onClick: () => {
+                navigate(`/tasks/${row.id}`);
+              },
+            },
+          ],
+        };
       })}
-    </ul>
+    />
   );
 };
 
