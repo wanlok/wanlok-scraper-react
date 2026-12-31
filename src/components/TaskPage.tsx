@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { colours } from "../colours";
 import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTask } from "../hooks/useTask";
@@ -20,21 +20,20 @@ import { WButton } from "./WButton";
 type Tab = "snapshots" | "definition";
 
 export const TaskPage = () => {
-  const { id } = useParams();
+  const { id, tab: tabParam } = useParams();
   const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
   const { localTasks, save: saveLocal, remove: removeLocal } = useLocalTasks();
   const localTask = localTasks.find((item) => {
     return item.id === id;
   });
   const offline = useOfflineMode();
-  const defaultTab: Tab =
-    id === undefined || localTask ? "definition" : "snapshots";
-  const tabParam = searchParams.get("tab");
-  const tab: Tab =
+  const defaultTab: Tab = id === undefined ? "definition" : "snapshots";
+  const basePath = id ? `/tasks/${id}` : "/tasks/new";
+  const validTab: Tab | undefined =
     tabParam === "definition" || tabParam === "snapshots"
       ? tabParam
-      : defaultTab;
+      : undefined;
+  const tab: Tab = validTab ?? defaultTab;
   const tabs: { value: Tab; label: string }[] = [
     { value: "snapshots", label: "Snapshots" },
     { value: "definition", label: "Definition" },
@@ -95,6 +94,10 @@ export const TaskPage = () => {
     }
   };
 
+  if (!validTab) {
+    return <Navigate to={`${basePath}/${defaultTab}`} replace />;
+  }
+
   if (loading) {
     return <Loading />;
   }
@@ -128,7 +131,7 @@ export const TaskPage = () => {
           leftLinks={[
             { to: "/", label: "Tasks" },
             {
-              to: id ? `/tasks/${id}` : "/tasks/new",
+              to: `${basePath}/${tab}`,
               label: task?.name || fields.name || "New Task",
             },
           ]}
@@ -137,7 +140,7 @@ export const TaskPage = () => {
           id="task"
           tabs={tabs}
           value={tab}
-          onChange={(value) => setSearchParams({ tab: value })}
+          onChange={(value) => navigate(`${basePath}/${value}`)}
         />
         <Separator />
       </div>

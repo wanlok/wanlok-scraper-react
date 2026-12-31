@@ -10,8 +10,8 @@ export const App = () => {
       <main>
         <Routes>
           <Route path="/" element={<TaskListPage />} />
-          <Route path="/tasks/new" element={<TaskPage />} />
-          <Route path="/tasks/:id" element={<TaskPage />} />
+          <Route path="/tasks/new/:tab?" element={<TaskPage />} />
+          <Route path="/tasks/:id/:tab?" element={<TaskPage />} />
           <Route
             path="/tasks/:id/snapshots/:position"
             element={<SnapshotPage />}

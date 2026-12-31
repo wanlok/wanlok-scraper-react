@@ -29,7 +29,13 @@ export const BottomBar = ({ role, message, left, right }: BottomBarProps) => {
         <>
           <Row
             left={
-              <p role={role} style={{ margin: 0 }}>
+              <p
+                role={role}
+                style={{
+                  margin: 0,
+                  color: role === "alert" ? colours.red : undefined,
+                }}
+              >
                 {message}
               </p>
             }
