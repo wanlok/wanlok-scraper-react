@@ -144,5 +144,20 @@ export const useTask = (id?: string, initialFields?: TaskFields): UseTask => {
     }
   };
 
-  return { task, loading, error, fields, setFields, save, saving, saveError, remove, removing, removeError, run, running, runError };
+  return {
+    task,
+    loading,
+    error,
+    fields,
+    setFields,
+    save,
+    saving,
+    saveError,
+    remove,
+    removing,
+    removeError,
+    run,
+    running,
+    runError,
+  };
 };
