@@ -71,7 +71,8 @@ export const TaskListPage = () => {
       style={{ display: "flex", flexDirection: "column", minHeight: "100dvh" }}
     >
       <TopBar
-        leftText="Scraper"
+        asNavigationBar
+        leftLinks={[{ to: "/", label: "Tasks" }]}
         rightLinks={[
           { to: "/tasks/new", label: "Add Task" },
           { to: "/settings", label: "Settings" },
