@@ -11,11 +11,11 @@ import type {
 import { useOfflineMode } from "../utils/offlineMode";
 import { parseObject } from "../utils/parseObject";
 import { BottomBar } from "./BottomBar";
+import { Field } from "./Field";
+import { RadioGroup } from "./RadioGroup";
 import { SelectInput } from "./SelectInput";
 import { TextInput } from "./TextInput";
 import { WButton } from "./WButton";
-import { WField } from "./WField";
-import { WRadioGroup } from "./WRadioGroup";
 
 const yesNoOptions: { value: YesNo; label: string }[] = [
   { value: "yes", label: "Yes" },
@@ -132,7 +132,7 @@ export const TaskForm = ({
             gap: 16,
           }}
         >
-          <WField label="Template" htmlFor="task-template">
+          <Field label="Template" htmlFor="task-template">
             <SelectInput
               id="task-template"
               options={[
@@ -150,9 +150,9 @@ export const TaskForm = ({
                 }
               }}
             />
-          </WField>
+          </Field>
 
-          <WField label="Name" htmlFor="task-name">
+          <Field label="Name" htmlFor="task-name">
             <TextInput
               id="task-name"
               rows={1}
@@ -161,9 +161,9 @@ export const TaskForm = ({
               onChange={(e) => setName(e.target.value)}
               required
             />
-          </WField>
+          </Field>
 
-          <WField label="URL" htmlFor="task-url">
+          <Field label="URL" htmlFor="task-url">
             <TextInput
               id="task-url"
               rows={1}
@@ -174,9 +174,9 @@ export const TaskForm = ({
               spellCheck={false}
               required
             />
-          </WField>
+          </Field>
 
-          <WField label="Page selector (optional)" htmlFor="task-page-selector">
+          <Field label="Page selector (optional)" htmlFor="task-page-selector">
             <TextInput
               id="task-page-selector"
               rows={1}
@@ -186,18 +186,18 @@ export const TaskForm = ({
               placeholder=".pagination a"
               spellCheck={false}
             />
-          </WField>
+          </Field>
 
-          <WField label="Skip page 1" htmlFor="skip-page-1-yes">
-            <WRadioGroup
+          <Field label="Skip page 1" htmlFor="skip-page-1-yes">
+            <RadioGroup
               name="skip-page-1"
               options={yesNoOptions}
               value={skipPage1}
               onChange={setSkipPage1}
             />
-          </WField>
+          </Field>
 
-          <WField
+          <Field
             label="Data selector (a CSS selector, or JSON)"
             htmlFor="task-data-selector"
           >
@@ -213,16 +213,16 @@ export const TaskForm = ({
               spellCheck={false}
               required
             />
-          </WField>
+          </Field>
 
-          <WField label="Scheduled" htmlFor="scheduled-yes">
-            <WRadioGroup
+          <Field label="Scheduled" htmlFor="scheduled-yes">
+            <RadioGroup
               name="scheduled"
               options={yesNoOptions}
               value={scheduled}
               onChange={setScheduled}
             />
-          </WField>
+          </Field>
         </div>
 
         <BottomBar

@@ -1,19 +1,19 @@
 import { useParams } from "react-router-dom";
 import { useTask } from "../hooks/useTask";
 import { formatDate } from "../utils/formatDate";
-import { WError } from "./WError";
-import { WLoading } from "./WLoading";
+import { ErrorMessage } from "./ErrorMessage";
+import { Loading } from "./Loading";
 
 export const SnapshotPage = () => {
   const { id, position } = useParams();
   const { task, loading, error } = useTask(id);
 
   if (loading) {
-    return <WLoading />;
+    return <Loading />;
   }
 
   if (error) {
-    return <WError error={error} />;
+    return <ErrorMessage error={error} />;
   }
 
   const snapshots = task?.snapshots ?? [];
@@ -32,7 +32,7 @@ export const SnapshotPage = () => {
         <>
           <span>Date/Time: {formatDate(snapshot.date)}</span>
           <span>Status: {snapshot.status}</span>
-          {snapshot.error && <WError error={snapshot.error} />}
+          {snapshot.error && <ErrorMessage error={snapshot.error} />}
           {snapshot.data && (
             <>
               <span>Counts: {snapshot.data.length}</span>
@@ -43,7 +43,7 @@ export const SnapshotPage = () => {
           )}
         </>
       ) : (
-        <WError error="Snapshot not found" />
+        <ErrorMessage error="Snapshot not found" />
       )}
     </div>
   );

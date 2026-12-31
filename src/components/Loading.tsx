@@ -1,6 +1,6 @@
 import spinner from "../assets/spinner.svg";
 
-export const WLoading = () => {
+export const Loading = () => {
   return (
     <div
       role="status"

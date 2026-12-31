@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useIsMobile } from "../hooks/useIsMobile";
 
-interface WRowProps {
+interface RowProps {
   left?: ReactNode;
   right?: ReactNode;
   style?: CSSProperties;
 }
 
-export const WRow = ({ left, right, style }: WRowProps) => {
+export const Row = ({ left, right, style }: RowProps) => {
   const { ref, isMobile } = useIsMobile<HTMLDivElement>();
   const sideStyle: CSSProperties = {
     display: isMobile ? "contents" : "flex",

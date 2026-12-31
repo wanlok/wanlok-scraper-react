@@ -1,13 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 
-interface WTabPanelProps {
+interface TabPanelProps {
   id: string;
   value: string;
   children: ReactNode;
   style?: CSSProperties;
 }
 
-export const WTabPanel = ({ id, value, children, style }: WTabPanelProps) => {
+export const TabPanel = ({ id, value, children, style }: TabPanelProps) => {
   return (
     <div
       role="tabpanel"

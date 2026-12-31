@@ -9,7 +9,7 @@ A React + Vite web page for the scraper app. In dev, `/api` is proxied to the ph
 - **Functions:** use arrow functions for all functions, including components and object methods. Do not use the `function` keyword or method shorthand.
 - **Function bodies:** always give arrow functions a block body with an explicit `return`, even for one-line bodies. Write `(x) => { return x * 2; }`, not `(x) => x * 2`, and `onClick={() => { doSomething(); }}`, not `onClick={() => doSomething()}`. Type annotations such as `() => void` are not affected.
 - **Exports:** use named exports and named imports. Do not put `export default` on a separate line. Config files that require a default export, such as `vite.config.ts`, use it inline (`export default defineConfig({...})`).
-- **Wrappers:** the `W` prefix (`WButton`, `WField`, ...) is for small reusable wrapper components in `src/components`.
+- **Wrappers:** the `W` prefix is only for a reusable component in `src/components` whose natural name is already an HTML element or an imported name, so the two can't be confused: `WButton` (`<button>`), `WTable` (`<table>`), `WLink` (react-router `Link`). Any other component has no prefix: `TextInput`, `TopBar`, `Field`.
 - **Braces:** always use braces for `if`, `else`, `for` and `while`, even when the body is a single statement.
 - **Comments:** avoid inline `//` comments. Only add one when it explains something that is not obvious from the code, such as a non-obvious reason or a workaround. Do not add comments that just restate what the code does.
 - **Styling:** no UI library such as MUI. Use plain HTML, CSS and JavaScript.

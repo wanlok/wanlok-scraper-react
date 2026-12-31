@@ -1,23 +1,23 @@
-interface WRadioGroupOption<T extends string> {
+interface RadioGroupOption<T extends string> {
   value: T;
   label: string;
 }
 
-interface WRadioGroupProps<T extends string> {
+interface RadioGroupProps<T extends string> {
   name: string;
-  options: WRadioGroupOption<T>[];
+  options: RadioGroupOption<T>[];
   value: T;
   onChange: (value: T) => void;
   disabled?: boolean;
 }
 
-export const WRadioGroup = <T extends string>({
+export const RadioGroup = <T extends string>({
   name,
   options,
   value,
   onChange,
   disabled,
-}: WRadioGroupProps<T>) => {
+}: RadioGroupProps<T>) => {
   return (
     <div role="radiogroup" style={{ display: "flex", gap: 16 }}>
       {options.map((option) => (

@@ -4,9 +4,9 @@ import { useLocalTasks } from "../hooks/useLocalTasks";
 import { useTasks } from "../hooks/useTasks";
 import { useOfflineMode } from "../utils/offlineMode";
 import { BottomBar } from "./BottomBar";
+import { Loading } from "./Loading";
 import { TopBar } from "./TopBar";
 import { WButton } from "./WButton";
-import { WLoading } from "./WLoading";
 import { WTable } from "./WTable";
 
 interface TaskRow {
@@ -96,7 +96,7 @@ export const TaskListPage = () => {
           { to: "/settings", label: "Settings" },
         ]}
       />
-      {loading && <WLoading />}
+      {loading && <Loading />}
       {!loading && (offline || !error) && rows.length === 0 && (
         <p>No tasks yet.</p>
       )}

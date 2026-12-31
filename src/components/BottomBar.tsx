@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { colours } from "../colours";
+import { Row } from "./Row";
 import { Separator } from "./Separator";
-import { WRow } from "./WRow";
 
 interface BottomBarProps {
   role?: "alert" | "status";
@@ -27,7 +27,7 @@ export const BottomBar = ({ role, message, left, right }: BottomBarProps) => {
       <Separator />
       {message && (
         <>
-          <WRow
+          <Row
             left={
               <p role={role} style={{ margin: 0 }}>
                 {message}
@@ -37,7 +37,7 @@ export const BottomBar = ({ role, message, left, right }: BottomBarProps) => {
           <Separator style={{ marginLeft: 16, marginRight: 16 }} />
         </>
       )}
-      <WRow left={left} right={right} />
+      <Row left={left} right={right} />
     </div>
   );
 };

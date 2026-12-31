@@ -2,26 +2,26 @@ import { Fragment, type CSSProperties, type KeyboardEvent } from "react";
 import { Separator } from "./Separator";
 import { selectedTabStyle, tabStyle, WButton } from "./WButton";
 
-interface WTabListTab<T extends string> {
+interface TabListTab<T extends string> {
   value: T;
   label: string;
 }
 
-interface WTabListProps<T extends string> {
+interface TabListProps<T extends string> {
   id: string;
-  tabs: WTabListTab<T>[];
+  tabs: TabListTab<T>[];
   value: T;
   onChange: (value: T) => void;
   style?: CSSProperties;
 }
 
-export const WTabList = <T extends string>({
+export const TabList = <T extends string>({
   id,
   tabs,
   value,
   onChange,
   style,
-}: WTabListProps<T>) => {
+}: TabListProps<T>) => {
   const handleKeyDown = (event: KeyboardEvent, index: number) => {
     let next: number;
     switch (event.key) {

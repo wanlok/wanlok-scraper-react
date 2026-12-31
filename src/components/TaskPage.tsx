@@ -7,15 +7,15 @@ import { useTemplates } from "../hooks/useTemplates";
 import type { Snapshot, TaskInput } from "../types";
 import { useOfflineMode } from "../utils/offlineMode";
 import { BottomBar } from "./BottomBar";
+import { ErrorMessage } from "./ErrorMessage";
+import { Loading } from "./Loading";
 import { Separator } from "./Separator";
+import { TabList } from "./TabList";
+import { TabPanel } from "./TabPanel";
 import { TaskForm } from "./TaskForm";
 import { TaskSnapshotList } from "./TaskSnapshotList";
 import { TopBar } from "./TopBar";
 import { WButton } from "./WButton";
-import { WError } from "./WError";
-import { WLoading } from "./WLoading";
-import { WTabList } from "./WTabList";
-import { WTabPanel } from "./WTabPanel";
 
 type Tab = "snapshots" | "definition";
 
@@ -96,11 +96,11 @@ export const TaskPage = () => {
   };
 
   if (loading) {
-    return <WLoading />;
+    return <Loading />;
   }
 
   if (error) {
-    return <WError error={error} />;
+    return <ErrorMessage error={error} />;
   }
 
   let runMessage: string | undefined;
@@ -133,7 +133,7 @@ export const TaskPage = () => {
             },
           ]}
         />
-        <WTabList
+        <TabList
           id="task"
           tabs={tabs}
           value={tab}
@@ -143,7 +143,7 @@ export const TaskPage = () => {
         />
         <Separator />
       </div>
-      <WTabPanel
+      <TabPanel
         id="task"
         value={tab}
         style={{ flex: 1, display: "flex", flexDirection: "column" }}
@@ -190,7 +190,7 @@ export const TaskPage = () => {
             onDeleteTemplate={removeTemplate}
           />
         )}
-      </WTabPanel>
+      </TabPanel>
     </div>
   );
 };

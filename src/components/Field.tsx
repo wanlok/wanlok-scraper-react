@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 
-interface WFieldProps {
+interface FieldProps {
   label: string;
   htmlFor: string;
   children: ReactNode;
 }
 
-export const WField = ({ label, htmlFor, children }: WFieldProps) => {
+export const Field = ({ label, htmlFor, children }: FieldProps) => {
   return (
     <div
       style={{
