@@ -91,10 +91,7 @@ export const TaskListPage = () => {
       <TopBar
         asNavigationBar
         leftLinks={[{ to: "/", label: "Tasks" }]}
-        rightLinks={[
-          { to: "/tasks/new", label: "Add Task" },
-          { to: "/settings", label: "Settings" },
-        ]}
+        rightLinks={[{ to: "/tasks/new", label: "Add Task" }]}
       />
       {loading && <Loading />}
       {!loading && (offline || !error) && rows.length === 0 && (

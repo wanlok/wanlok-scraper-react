@@ -64,7 +64,11 @@ export const WTable = ({ columns, rows, emptyMessage }: WTableProps) => {
   return (
     <div ref={ref}>
       {rows.length === 0 ? (
-        emptyMessage && <p>{emptyMessage}</p>
+        emptyMessage && (
+          <div style={{ paddingLeft: 16, paddingRight: 16 }}>
+            <p>{emptyMessage}</p>
+          </div>
+        )
       ) : (
         <>
           {!isMobile && (
